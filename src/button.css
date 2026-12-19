@@ -169,6 +169,7 @@
   width: 36px;
   height: 36px;
   padding: 0;
+  flex-shrink: 0;
 }
 
 .sc-button-icon.sc-button-small {
