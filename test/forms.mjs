@@ -6,6 +6,7 @@ import { pathToFileURL } from "node:url";
 import { gzipSync } from "node:zlib";
 import * as playwright from "playwright";
 import { checkVersionSync } from "../build.mjs";
+import { contrastRatio } from "../scripts/theme-derive.mjs";
 
 const browserName = process.env.PLAYWRIGHT_BROWSER || "chromium";
 const browserType = playwright[browserName];
@@ -163,6 +164,30 @@ try {
     approxEqual(heights.buttonLarge, 40, 0.5, `[${mode}] .sc-button-large height`);
     approxEqual(heights.iconWidth, 36, 0.5, `[${mode}] .sc-button-icon width`);
     approxEqual(heights.iconHeight, 36, 0.5, `[${mode}] .sc-button-icon height`);
+
+    // 1b. Input-group addon WCAG AA contrast (>= 4.5:1)
+    const addonColors = await page.evaluate(() => {
+      const el = document.querySelector(".sc-input-group-addon");
+      const canvas = document.createElement("canvas");
+      canvas.width = 1;
+      canvas.height = 1;
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      const toRgb = (cssColor) => {
+        ctx.clearRect(0, 0, 1, 1);
+        ctx.fillStyle = "rgba(0,0,0,0)";
+        ctx.fillStyle = cssColor;
+        ctx.fillRect(0, 0, 1, 1);
+        const d = ctx.getImageData(0, 0, 1, 1).data;
+        return "#" + [d[0], d[1], d[2]].map((v) => v.toString(16).padStart(2, "0")).join("");
+      };
+      const cs = getComputedStyle(el);
+      return { fg: toRgb(cs.color), bg: toRgb(cs.backgroundColor) };
+    });
+    const addonRatio = contrastRatio(addonColors.fg, addonColors.bg);
+    assert.ok(
+      addonRatio >= 4.5,
+      `[${mode}] .sc-input-group-addon contrast ${addonRatio.toFixed(2)}:1 (${addonColors.fg} on ${addonColors.bg}) must be >= 4.5:1`
+    );
 
     // Role custom select interaction: selecting Admin updates hidden input and trigger text
     await page.click(".sc-listbox-trigger");
