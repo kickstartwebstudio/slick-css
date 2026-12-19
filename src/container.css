@@ -1,0 +1,19 @@
+.sc-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+@media (min-width: 640px) {
+  .sc-container { padding-inline: 32px; }
+}
+
+@media (min-width: 960px) {
+  .sc-container { padding-inline: 40px; }
+}
+
+.sc-container-xsmall { max-width: 750px; }
+.sc-container-small  { max-width: 900px; }
+.sc-container-large  { max-width: 1400px; }

@@ -47,3 +47,6 @@
 .sc-link:hover {
   text-decoration: underline;
 }
+
+.sc-text-nowrap { white-space: nowrap; }
+.sc-text-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

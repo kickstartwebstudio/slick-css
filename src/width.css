@@ -1,3 +1,14 @@
+/* Mobile default full-width (zero specificity) */
+
+:where([class*="sc-child-width-"]) > * {
+  width: 100%;
+}
+
+:where([class*="sc-width-"]) {
+  width: 100%;
+  max-width: 100%;
+}
+
 /* Child widths */
 
 :where(.sc-child-width-1-1) > * { width: 100%; }
@@ -13,7 +24,7 @@
 :where(.sc-child-width-1-6) > * { width: calc((100% + var(--sc-cell-gap)) * 1 / 6 - var(--sc-cell-gap)); }
 :where(.sc-child-width-5-6) > * { width: calc((100% + var(--sc-cell-gap)) * 5 / 6 - var(--sc-cell-gap)); }
 :where(.sc-child-width-auto) > * { width: auto; }
-:where(.sc-child-width-expand) > * { flex: 1; min-width: 1px; }
+:where(.sc-child-width-expand) > * { width: 1px; flex: 1; min-width: 1px; }
 
 @media (min-width: 640px) {
   :where(.sc-child-width-1-1\@s) > * { width: 100%; flex: initial; }
@@ -29,7 +40,7 @@
   :where(.sc-child-width-1-6\@s) > * { width: calc((100% + var(--sc-cell-gap)) * 1 / 6 - var(--sc-cell-gap)); flex: initial; }
   :where(.sc-child-width-5-6\@s) > * { width: calc((100% + var(--sc-cell-gap)) * 5 / 6 - var(--sc-cell-gap)); flex: initial; }
   :where(.sc-child-width-auto\@s) > * { width: auto; flex: initial; }
-  :where(.sc-child-width-expand\@s) > * { flex: 1; min-width: 1px; }
+  :where(.sc-child-width-expand\@s) > * { width: 1px; flex: 1; min-width: 1px; }
 }
 
 @media (min-width: 960px) {
@@ -46,7 +57,7 @@
   :where(.sc-child-width-1-6\@m) > * { width: calc((100% + var(--sc-cell-gap)) * 1 / 6 - var(--sc-cell-gap)); flex: initial; }
   :where(.sc-child-width-5-6\@m) > * { width: calc((100% + var(--sc-cell-gap)) * 5 / 6 - var(--sc-cell-gap)); flex: initial; }
   :where(.sc-child-width-auto\@m) > * { width: auto; flex: initial; }
-  :where(.sc-child-width-expand\@m) > * { flex: 1; min-width: 1px; }
+  :where(.sc-child-width-expand\@m) > * { width: 1px; flex: 1; min-width: 1px; }
 }
 
 @media (min-width: 1200px) {
@@ -63,7 +74,7 @@
   :where(.sc-child-width-1-6\@l) > * { width: calc((100% + var(--sc-cell-gap)) * 1 / 6 - var(--sc-cell-gap)); flex: initial; }
   :where(.sc-child-width-5-6\@l) > * { width: calc((100% + var(--sc-cell-gap)) * 5 / 6 - var(--sc-cell-gap)); flex: initial; }
   :where(.sc-child-width-auto\@l) > * { width: auto; flex: initial; }
-  :where(.sc-child-width-expand\@l) > * { flex: 1; min-width: 1px; }
+  :where(.sc-child-width-expand\@l) > * { width: 1px; flex: 1; min-width: 1px; }
 }
 
 @media (min-width: 1600px) {
@@ -80,7 +91,7 @@
   :where(.sc-child-width-1-6\@xl) > * { width: calc((100% + var(--sc-cell-gap)) * 1 / 6 - var(--sc-cell-gap)); flex: initial; }
   :where(.sc-child-width-5-6\@xl) > * { width: calc((100% + var(--sc-cell-gap)) * 5 / 6 - var(--sc-cell-gap)); flex: initial; }
   :where(.sc-child-width-auto\@xl) > * { width: auto; flex: initial; }
-  :where(.sc-child-width-expand\@xl) > * { flex: 1; min-width: 1px; }
+  :where(.sc-child-width-expand\@xl) > * { width: 1px; flex: 1; min-width: 1px; }
 }
 
 /* Individual widths */
@@ -98,7 +109,7 @@
 .sc-width-1-6 { width: calc((100% + var(--sc-cell-gap)) * 1 / 6 - var(--sc-cell-gap)); }
 .sc-width-5-6 { width: calc((100% + var(--sc-cell-gap)) * 5 / 6 - var(--sc-cell-gap)); }
 .sc-width-auto { width: auto; }
-.sc-width-expand { flex: 1; min-width: 1px; }
+.sc-width-expand { width: 1px; flex: 1; min-width: 1px; }
 .sc-width-small { width: 150px; }
 .sc-width-medium { width: 300px; }
 .sc-width-large { width: 450px; }
@@ -119,7 +130,7 @@
   .sc-width-1-6\@s { width: calc((100% + var(--sc-cell-gap)) * 1 / 6 - var(--sc-cell-gap)); flex: initial; }
   .sc-width-5-6\@s { width: calc((100% + var(--sc-cell-gap)) * 5 / 6 - var(--sc-cell-gap)); flex: initial; }
   .sc-width-auto\@s { width: auto; flex: initial; }
-  .sc-width-expand\@s { flex: 1; min-width: 1px; }
+  .sc-width-expand\@s { width: 1px; flex: 1; min-width: 1px; }
   .sc-width-small\@s { width: 150px; flex: initial; }
   .sc-width-medium\@s { width: 300px; flex: initial; }
   .sc-width-large\@s { width: 450px; flex: initial; }
@@ -141,7 +152,7 @@
   .sc-width-1-6\@m { width: calc((100% + var(--sc-cell-gap)) * 1 / 6 - var(--sc-cell-gap)); flex: initial; }
   .sc-width-5-6\@m { width: calc((100% + var(--sc-cell-gap)) * 5 / 6 - var(--sc-cell-gap)); flex: initial; }
   .sc-width-auto\@m { width: auto; flex: initial; }
-  .sc-width-expand\@m { flex: 1; min-width: 1px; }
+  .sc-width-expand\@m { width: 1px; flex: 1; min-width: 1px; }
   .sc-width-small\@m { width: 150px; flex: initial; }
   .sc-width-medium\@m { width: 300px; flex: initial; }
   .sc-width-large\@m { width: 450px; flex: initial; }
@@ -163,7 +174,7 @@
   .sc-width-1-6\@l { width: calc((100% + var(--sc-cell-gap)) * 1 / 6 - var(--sc-cell-gap)); flex: initial; }
   .sc-width-5-6\@l { width: calc((100% + var(--sc-cell-gap)) * 5 / 6 - var(--sc-cell-gap)); flex: initial; }
   .sc-width-auto\@l { width: auto; flex: initial; }
-  .sc-width-expand\@l { flex: 1; min-width: 1px; }
+  .sc-width-expand\@l { width: 1px; flex: 1; min-width: 1px; }
   .sc-width-small\@l { width: 150px; flex: initial; }
   .sc-width-medium\@l { width: 300px; flex: initial; }
   .sc-width-large\@l { width: 450px; flex: initial; }
@@ -185,7 +196,7 @@
   .sc-width-1-6\@xl { width: calc((100% + var(--sc-cell-gap)) * 1 / 6 - var(--sc-cell-gap)); flex: initial; }
   .sc-width-5-6\@xl { width: calc((100% + var(--sc-cell-gap)) * 5 / 6 - var(--sc-cell-gap)); flex: initial; }
   .sc-width-auto\@xl { width: auto; flex: initial; }
-  .sc-width-expand\@xl { flex: 1; min-width: 1px; }
+  .sc-width-expand\@xl { width: 1px; flex: 1; min-width: 1px; }
   .sc-width-small\@xl { width: 150px; flex: initial; }
   .sc-width-medium\@xl { width: 300px; flex: initial; }
   .sc-width-large\@xl { width: 450px; flex: initial; }

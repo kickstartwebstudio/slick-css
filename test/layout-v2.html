@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slick CSS — Layout v2 Contract</title>
+  <link rel="stylesheet" href="../dist/slick.min.css">
+</head>
+<body>
+  <!-- Containers -->
+  <div class="sc-container" id="c-default">Default container</div>
+  <div class="sc-container sc-container-xsmall" id="c-xsmall">XSmall container</div>
+  <div class="sc-container sc-container-small" id="c-small">Small container</div>
+  <div class="sc-container sc-container-large" id="c-large">Large container</div>
+
+  <!-- Sections -->
+  <section class="sc-section" id="s-default">Default section</section>
+  <section class="sc-section sc-section-small" id="s-small">Small section</section>
+  <section class="sc-section sc-section-large" id="s-large">Large section</section>
+  <section class="sc-section sc-section-muted" id="s-muted">Muted section</section>
+
+  <!-- Mobile default full-width + responsive switch (no sc-width-1-1 / sc-child-width-1-1) -->
+  <div class="sc-grid sc-grid-small" id="w-solo-parent">
+    <div class="sc-width-2-3@s" id="w-2-3-at-s">2/3 at @s, 100% on mobile</div>
+  </div>
+  <div class="sc-grid sc-grid-small sc-child-width-1-3@m" id="cw-parent">
+    <div id="cw-child-1">Child 1</div>
+    <div id="cw-child-2">Child 2</div>
+    <div id="cw-child-3">Child 3</div>
+  </div>
+
+  <!-- Expand next to auto / small -->
+  <div class="sc-grid sc-grid-small" id="exp-parent">
+    <div class="sc-width-auto" id="exp-auto">Auto</div>
+    <div class="sc-width-expand" id="exp-expand">Expand</div>
+  </div>
+  <div class="sc-grid sc-grid-small" id="exp-fixed-parent">
+    <div class="sc-width-small" id="exp-small">Small</div>
+    <div class="sc-width-expand" id="exp-expand-2">Expand 2</div>
+  </div>
+
+  <!-- Utility override on component (.sc-input.sc-width-medium) -->
+  <div>
+    <input class="sc-input sc-width-medium" id="in-med" type="text" aria-label="Medium input">
+  </div>
+
+  <!-- Equal-height .sc-grid-match on non-card panels -->
+  <div class="sc-grid sc-grid-small sc-grid-match sc-child-width-1-2@s" id="gm-parent">
+    <div>
+      <div id="gm-short" style="border:1px solid var(--sc-border);padding:12px;">Short text</div>
+    </div>
+    <div>
+      <div id="gm-tall" style="border:1px solid var(--sc-border);padding:12px;">Line 1<br>Line 2<br>Line 3<br>Line 4</div>
+    </div>
+  </div>
+
+  <!-- Flex gaps & responsive flex-between -->
+  <div class="sc-flex sc-gap-small" id="gap-small"><span>A</span><span>B</span></div>
+  <div class="sc-flex sc-gap" id="gap-default"><span>A</span><span>B</span></div>
+  <div class="sc-flex sc-gap-medium" id="gap-medium"><span>A</span><span>B</span></div>
+  <div class="sc-flex sc-gap-large" id="gap-large"><span>A</span><span>B</span></div>
+  <div class="sc-flex sc-flex-between@s" id="flex-between-s"><span>Left</span><span>Right</span></div>
+
+  <!-- Sized directional & inline margins -->
+  <div class="sc-margin-small-top" id="m-st">small-top</div>
+  <div class="sc-margin-medium-top" id="m-mt">medium-top</div>
+  <div class="sc-margin-large-top" id="m-lt">large-top</div>
+  <div class="sc-margin-small-bottom" id="m-sb">small-bottom</div>
+  <div class="sc-margin-medium-bottom" id="m-mb">medium-bottom</div>
+  <div class="sc-margin-large-bottom" id="m-lb">large-bottom</div>
+  <div class="sc-margin-left" id="m-l">left</div>
+  <div class="sc-margin-right" id="m-r">right</div>
+  <div class="sc-margin-small-left" id="m-sl">small-left</div>
+  <div class="sc-margin-small-right" id="m-sr">small-right</div>
+
+  <!-- Text wrapping -->
+  <div class="sc-text-nowrap" id="t-nowrap">Keep on one line</div>
+  <div class="sc-text-truncate" id="t-trunc" style="width:120px;">Very long text that should truncate cleanly</div>
+
+  <!-- Visibility utilities -->
+  <div class="sc-visible@s" id="vis-s">vis@s</div>
+  <div class="sc-visible@m" id="vis-m">vis@m</div>
+  <div class="sc-visible@l" id="vis-l">vis@l</div>
+  <div class="sc-visible@xl" id="vis-xl">vis@xl</div>
+
+  <div class="sc-hidden@s" id="hid-s">hid@s</div>
+  <div class="sc-hidden@m" id="hid-m">hid@m</div>
+  <div class="sc-hidden@l" id="hid-l">hid@l</div>
+  <div class="sc-hidden@xl" id="hid-xl">hid@xl</div>
+
+  <!-- Overflow & viewport height -->
+  <div class="sc-overflow-auto" id="ov-auto" style="width:100px;height:40px;">overflow</div>
+  <div class="sc-height-viewport" id="h-vp">viewport height</div>
+</body>
+</html>

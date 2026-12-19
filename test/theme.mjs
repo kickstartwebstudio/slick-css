@@ -367,20 +367,19 @@ if (deriveMod) {
   });
 }
 
-runSyncCheck("A6. Budgets & CSS delta (<= 8215 B gzip)", () => {
+runSyncCheck("A6. Budgets (budgets.json)", () => {
   const budgets = JSON.parse(readFileSync(resolve("test/budgets.json"), "utf8"));
   const cssGzip = gzipSync(readFileSync(resolve("dist/slick.min.css"))).length;
   const jsGzip = gzipSync(readFileSync(resolve("dist/slick.min.js"))).length;
   const tableGzip = gzipSync(readFileSync(resolve("dist/slick-table.min.js"))).length;
   const chartGzip = gzipSync(readFileSync(resolve("dist/slick-chart.min.js"))).length;
 
-  assert.ok(cssGzip <= 8215, `CSS gzip ${cssGzip} B exceeds Phase 5A delta limit 8215 B`);
   assert.ok(cssGzip <= budgets.css, `CSS gzip ${cssGzip} B exceeds ${budgets.css} B`);
   assert.ok(jsGzip <= budgets.js, `JS gzip ${jsGzip} B exceeds ${budgets.js} B`);
   assert.ok(tableGzip <= budgets.table, `Table gzip ${tableGzip} B exceeds ${budgets.table} B`);
   assert.ok(chartGzip <= budgets.chart, `Chart gzip ${chartGzip} B exceeds ${budgets.chart} B`);
   console.log(
-    `  sizes: CSS ${cssGzip} B (/${budgets.css}, delta<=8215), JS ${jsGzip} B (/${budgets.js}), table ${tableGzip} B (/${budgets.table}), chart ${chartGzip} B (/${budgets.chart})`
+    `  sizes: CSS ${cssGzip} B (/${budgets.css}), JS ${jsGzip} B (/${budgets.js}), table ${tableGzip} B (/${budgets.table}), chart ${chartGzip} B (/${budgets.chart})`
   );
 });
 

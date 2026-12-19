@@ -64,8 +64,58 @@
   margin-top: 20px;
 }
 
+.sc-margin-small-top {
+  margin-top: 10px;
+}
+
+.sc-margin-medium-top {
+  margin-top: 40px;
+}
+
+.sc-margin-large-top {
+  margin-top: 40px;
+}
+
 .sc-margin-bottom {
   margin-bottom: 20px;
+}
+
+.sc-margin-small-bottom {
+  margin-bottom: 10px;
+}
+
+.sc-margin-medium-bottom {
+  margin-bottom: 40px;
+}
+
+.sc-margin-large-bottom {
+  margin-bottom: 40px;
+}
+
+@media (min-width: 1200px) {
+  .sc-margin-large-top {
+    margin-top: 70px;
+  }
+
+  .sc-margin-large-bottom {
+    margin-bottom: 70px;
+  }
+}
+
+.sc-margin-left {
+  margin-left: 20px;
+}
+
+.sc-margin-right {
+  margin-right: 20px;
+}
+
+.sc-margin-small-left {
+  margin-left: 10px;
+}
+
+.sc-margin-small-right {
+  margin-right: 10px;
 }
 
 .sc-margin-remove {

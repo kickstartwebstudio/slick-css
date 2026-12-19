@@ -21,10 +21,16 @@
 .sc-flex-auto { flex: auto; }
 .sc-flex-none { flex: none; }
 
+.sc-gap-small { gap: 8px; }
+.sc-gap { gap: 16px; }
+.sc-gap-medium { gap: 24px; }
+.sc-gap-large { gap: 32px; }
+
 @media (min-width: 640px) {
   .sc-flex-left\@s { justify-content: flex-start; }
   .sc-flex-center\@s { justify-content: center; }
   .sc-flex-right\@s { justify-content: flex-end; }
+  .sc-flex-between\@s { justify-content: space-between; }
   .sc-flex-row\@s { flex-direction: row; }
   .sc-flex-column\@s { flex-direction: column; }
 }
@@ -33,6 +39,7 @@
   .sc-flex-left\@m { justify-content: flex-start; }
   .sc-flex-center\@m { justify-content: center; }
   .sc-flex-right\@m { justify-content: flex-end; }
+  .sc-flex-between\@m { justify-content: space-between; }
   .sc-flex-row\@m { flex-direction: row; }
   .sc-flex-column\@m { flex-direction: column; }
 }
@@ -41,6 +48,7 @@
   .sc-flex-left\@l { justify-content: flex-start; }
   .sc-flex-center\@l { justify-content: center; }
   .sc-flex-right\@l { justify-content: flex-end; }
+  .sc-flex-between\@l { justify-content: space-between; }
   .sc-flex-row\@l { flex-direction: row; }
   .sc-flex-column\@l { flex-direction: column; }
 }
@@ -49,6 +57,7 @@
   .sc-flex-left\@xl { justify-content: flex-start; }
   .sc-flex-center\@xl { justify-content: center; }
   .sc-flex-right\@xl { justify-content: flex-end; }
+  .sc-flex-between\@xl { justify-content: space-between; }
   .sc-flex-row\@xl { flex-direction: row; }
   .sc-flex-column\@xl { flex-direction: column; }
 }

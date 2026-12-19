@@ -1,0 +1,12 @@
+@media (max-width: 639.98px)  { .sc-visible\@s  { display: none !important; } }
+@media (max-width: 959.98px)  { .sc-visible\@m  { display: none !important; } }
+@media (max-width: 1199.98px) { .sc-visible\@l  { display: none !important; } }
+@media (max-width: 1599.98px) { .sc-visible\@xl { display: none !important; } }
+
+@media (min-width: 640px)  { .sc-hidden\@s  { display: none !important; } }
+@media (min-width: 960px)  { .sc-hidden\@m  { display: none !important; } }
+@media (min-width: 1200px) { .sc-hidden\@l  { display: none !important; } }
+@media (min-width: 1600px) { .sc-hidden\@xl { display: none !important; } }
+
+.sc-overflow-auto { overflow: auto; }
+.sc-height-viewport { min-height: 100dvh; }

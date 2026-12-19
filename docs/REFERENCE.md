@@ -135,6 +135,28 @@ Themes can be placed on `<html>`, `<body>`, or any section, nested with `.sc-dar
 
 ## 3. Layout & Utilities
 
+### Container
+
+Centered page container with responsive horizontal padding (`16px` mobile, `32px` at `@s`, `40px` at `@m`).
+
+| Class | Max width |
+|---|---|
+| `.sc-container` | `1200px` |
+| `.sc-container-xsmall` | `750px` |
+| `.sc-container-small` | `900px` |
+| `.sc-container-large` | `1400px` |
+
+### Section
+
+Vertical section padding (`40px` mobile, `70px` at `@m`) and optional muted surface.
+
+| Class | Behavior |
+|---|---|
+| `.sc-section` | `padding-block: 40px` (`70px` at `>= 960px`) |
+| `.sc-section-small` | `padding-block: 24px` |
+| `.sc-section-large` | `padding-block: 70px` (`100px` at `>= 960px`) |
+| `.sc-section-muted` | `background-color: var(--sc-muted)` |
+
 ### Grid
 
 Pure CSS flexbox grid. **No `sc-grid` attribute is needed.**
@@ -146,24 +168,25 @@ Pure CSS flexbox grid. **No `sc-grid` attribute is needed.**
 | `.sc-grid-medium` | `30px` | `30px` |
 | `.sc-grid-large` | `40px` | `70px` |
 | `.sc-grid-collapse` | `0px` | `0px` |
+| `.sc-grid-match` | Stretches direct non-width cell children to equal height | Equal height |
 
 ```html
 <div class="sc-grid sc-grid-small">
-  <div class="sc-width-1-1 sc-width-2-3@l">Main column</div>
-  <div class="sc-width-1-1 sc-width-1-3@l">Side column</div>
+  <div class="sc-width-2-3@l">Main column</div>
+  <div class="sc-width-1-3@l">Side column</div>
 </div>
 ```
 
 ### Width & Child Width
 
-All support `@s`, `@m`, `@l`, `@xl` suffixes. Direct `.sc-width-*` on a child always overrides `.sc-child-width-*` on the parent.
+All support `@s`, `@m`, `@l`, `@xl` suffixes. Responsive classes (`sc-width-*@m`, `sc-child-width-*@m`) automatically default to `100%` width on mobile (`max-width: 100%`), so explicit `sc-width-1-1` / `sc-child-width-1-1` is optional. Direct `.sc-width-*` on a child always overrides `.sc-child-width-*` on the parent.
 
 - **Fractions** (both `sc-width-*` and `sc-child-width-*`): `1-1`, `1-2`, `1-3`, `2-3`, `1-4`, `3-4`, `1-5`, `2-5`, `3-5`, `4-5`, `1-6`, `5-6`.
-- **Flexible** (both): `auto`, `expand`.
+- **Flexible** (both): `auto`, `expand` (`width: 1px; flex: 1; min-width: 1px;`).
 - **Fixed** (`sc-width-*` only): `small` (150px), `medium` (300px), `large` (450px), `xlarge` (600px), `2xlarge` (750px).
 
 ```html
-<div class="sc-grid sc-grid-small sc-child-width-1-1 sc-child-width-1-2@s sc-child-width-1-4@l">
+<div class="sc-grid sc-grid-small sc-child-width-1-2@s sc-child-width-1-4@l">
   <div>Card 1</div>
   <div>Card 2</div>
   <div>Card 3</div>
@@ -171,17 +194,18 @@ All support `@s`, `@m`, `@l`, `@xl` suffixes. Direct `.sc-width-*` on a child al
 </div>
 ```
 
-### Flex
+### Flex & Gap
 
 | Class | CSS | Responsive `@s/@m/@l/@xl`? |
 |---|---|---|
 | `.sc-flex`, `.sc-flex-inline` | `display: flex / inline-flex` | No |
-| `.sc-flex-left`, `.sc-flex-center`, `.sc-flex-right` | `justify-content: flex-start / center / flex-end` | Yes |
-| `.sc-flex-between`, `.sc-flex-around` | `justify-content: space-between / space-around` | No |
+| `.sc-flex-left`, `.sc-flex-center`, `.sc-flex-right`, `.sc-flex-between` | `justify-content: flex-start / center / flex-end / space-between` | Yes |
+| `.sc-flex-around` | `justify-content: space-around` | No |
 | `.sc-flex-top`, `.sc-flex-middle`, `.sc-flex-bottom` | `align-items: flex-start / center / flex-end` | No |
 | `.sc-flex-row`, `.sc-flex-column` | `flex-direction: row / column` | Yes |
 | `.sc-flex-wrap`, `.sc-flex-nowrap` | `flex-wrap: wrap / nowrap` | No |
 | `.sc-flex-1`, `.sc-flex-auto`, `.sc-flex-none` | `flex: 1 / auto / none` | No |
+| `.sc-gap-small`, `.sc-gap`, `.sc-gap-medium`, `.sc-gap-large` | `gap: 8px / 16px / 24px / 32px` | No |
 
 ### Margin
 
@@ -191,14 +215,25 @@ All support `@s`, `@m`, `@l`, `@xl` suffixes. Direct `.sc-width-*` on a child al
 | `.sc-margin-small` | `10px` |
 | `.sc-margin-medium` | `40px` |
 | `.sc-margin-large` | `40px` (`70px` at `>= 1200px`) |
-| `.sc-margin-top`, `.sc-margin-bottom` | `20px` on that side only |
+| `.sc-margin-top`, `.sc-margin-bottom`, `.sc-margin-left`, `.sc-margin-right` | `20px` on that side only |
+| `.sc-margin-small-top`, `.sc-margin-small-bottom`, `.sc-margin-small-left`, `.sc-margin-small-right` | `10px` on that side only |
+| `.sc-margin-medium-top`, `.sc-margin-medium-bottom` | `40px` on that side only |
+| `.sc-margin-large-top`, `.sc-margin-large-bottom` | `40px` (`70px` at `>= 1200px`) on that side only |
 | `.sc-margin-remove`, `.sc-margin-remove-top`, `.sc-margin-remove-bottom` | `0 !important` |
 
 ### Text
 
 - Alignment (with `@s/@m/@l/@xl`): `.sc-text-left`, `.sc-text-center`, `.sc-text-right`
-- Tone & weight: `.sc-text-muted`, `.sc-text-small` (`0.875rem`), `.sc-text-bold` (`600`)
+- Tone, weight & wrapping: `.sc-text-muted`, `.sc-text-small` (`0.875rem`), `.sc-text-bold` (`600`), `.sc-text-nowrap`, `.sc-text-truncate`
 - Links: `.sc-link` (works on `<a>` and `<button>`; colored with `--sc-highlight-text`, underlined on hover)
+
+### Visibility, Overflow & Viewport Height
+
+- Show from breakpoint (`display: none !important` below): `.sc-visible@s`, `.sc-visible@m`, `.sc-visible@l`, `.sc-visible@xl`
+- Hide from breakpoint (`display: none !important` at/above): `.sc-hidden@s`, `.sc-hidden@m`, `.sc-hidden@l`, `.sc-hidden@xl`
+- Overflow & height: `.sc-overflow-auto` (`overflow: auto`), `.sc-height-viewport` (`min-height: 100dvh`)
+
+*Layout pattern note:* Combine `.sc-section`, `.sc-container`, `.sc-grid`, `.sc-flex`, and `.sc-gap` directly in plain HTML for marketing pages, dashboards, and split panels without custom wrapper CSS.
 
 ---
 
@@ -468,8 +503,8 @@ Wrappers: `.sc-chart` (300px), `.sc-chart-small` (200px), `.sc-chart-large` (400
 
 The following classes **do not exist** in `dist/slick.css` today. Never write them as `sc-*` classes:
 
-- Layout & spacing: `sc-container`, `sc-section`, `sc-padding-*`, `sc-hidden@*`, `sc-visible@*`, `sc-position-*`, `sc-height-*`, `sc-overflow-*`, `sc-grid-divider`, `sc-grid-match`
-- Typography & links: `sc-text-large`, `sc-text-truncate`, `sc-text-lead`, `sc-heading-*`, `sc-link-*`, `sc-list`, `sc-divider`, `sc-code`
+- Layout & spacing: `sc-padding-*`, `sc-position-*`, `sc-grid-divider`
+- Typography & links: `sc-text-large`, `sc-text-lead`, `sc-heading-*`, `sc-link-*`, `sc-list`, `sc-divider`, `sc-code`
 - Components (planned): `sc-navbar`, `sc-alert`, `sc-accordion`, `sc-avatar` (only `.sc-sidebar-avatar` exists), `sc-breadcrumb`, `sc-calendar`, `sc-date-picker`, `sc-tooltip`, `sc-popover`, `sc-progress`, `sc-skeleton`, `sc-spinner`, `sc-separator`, `sc-sheet`, `sc-drawer`, `sc-slider`, `sc-toggle`, `sc-empty`, `sc-kbd`
 
 If a page needs a layout wrapper or pattern not listed above (such as a marketing page max-width container or footer), style it with a clearly prefixed local class (e.g. `.page-*` or `.demo-*`) using `--sc-*` tokens — **never** with a fake `sc-*` name.

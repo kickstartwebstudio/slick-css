@@ -74,3 +74,14 @@
 .sc-grid-collapse > * {
   --sc-cell-gap: 0px;
 }
+
+.sc-grid-match > * {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.sc-grid-match > * > :not([class*="sc-width-"]) {
+  box-sizing: border-box;
+  width: 100%;
+  flex: auto;
+}

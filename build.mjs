@@ -25,11 +25,9 @@ async function runBuild() {
   const cssFiles = [
     "src/tokens.css",
     "src/base.css",
+    "src/container.css",
+    "src/section.css",
     "src/grid.css",
-    "src/width.css",
-    "src/flex.css",
-    "src/margin.css",
-    "src/text.css",
     "src/button.css",
     "src/field.css",
     "src/input.css",
@@ -46,6 +44,11 @@ async function runBuild() {
     "src/listbox.css",
     "src/datatable.css",
     "src/chart.css",
+    "src/width.css",
+    "src/flex.css",
+    "src/margin.css",
+    "src/text.css",
+    "src/utility.css",
   ];
 
   const jsEntries = [

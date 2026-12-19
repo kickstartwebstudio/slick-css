@@ -1,0 +1,19 @@
+.sc-section {
+  padding-block: 40px;
+}
+
+@media (min-width: 960px) {
+  .sc-section { padding-block: 70px; }
+}
+
+.sc-section-small { padding-block: 24px; }
+
+.sc-section-large { padding-block: 70px; }
+
+@media (min-width: 960px) {
+  .sc-section-large { padding-block: 100px; }
+}
+
+.sc-section-muted {
+  background-color: var(--sc-muted);
+}
