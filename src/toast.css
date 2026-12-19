@@ -1,0 +1,103 @@
+.sc-toaster {
+  position: fixed;
+  z-index: 100;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 356px;
+  max-width: calc(100vw - 32px);
+  pointer-events: none;
+}
+
+@media (max-width: 639.98px) {
+  .sc-toaster {
+    left: 16px;
+    right: 16px;
+    width: auto;
+    max-width: none;
+  }
+}
+
+.sc-toast {
+  position: relative;
+  pointer-events: auto;
+  display: grid;
+  gap: 4px;
+  padding: 16px 40px 16px 16px;
+  background-color: var(--sc-popover);
+  color: var(--sc-popover-foreground);
+  border: 1px solid var(--sc-border);
+  border-radius: var(--sc-radius-lg);
+  box-shadow: var(--sc-shadow-lg);
+  font-size: 0.875rem;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@starting-style {
+  .sc-toast {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.sc-toast-leaving {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.sc-toast-title {
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.sc-toast-description {
+  color: var(--sc-muted-foreground);
+}
+
+.sc-toast-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--sc-radius-sm);
+  background-color: transparent;
+  color: var(--sc-foreground);
+  opacity: 0.7;
+  cursor: pointer;
+  outline: none;
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sc-toast-close:hover {
+  opacity: 1;
+}
+
+.sc-toast-close:focus-visible {
+  opacity: 1;
+  box-shadow: 0 0 0 var(--sc-ring-width) color-mix(in oklab, var(--sc-ring) 50%, transparent);
+}
+
+.sc-toast-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.sc-toast-destructive {
+  border-color: color-mix(in oklab, var(--sc-destructive) 50%, transparent);
+}
+
+.sc-toast-destructive .sc-toast-title {
+  color: var(--sc-destructive);
+}

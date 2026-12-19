@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slick CSS · Dummy dashboard form</title>
+  <link rel="stylesheet" href="../dist/slick.css">
+  <!-- TEMPORARY page frame. Replaced by sc-card / sc-sidebar in Phase 3. Not part of the framework. -->
+  <style>
+    .frame { max-width: 1100px; margin: 0 auto; padding: 32px 20px; }
+    .panel { border: 1px solid var(--sc-border); border-radius: var(--sc-radius-xl); padding: 24px; background: var(--sc-card); }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+<div class="frame">
+
+  <div class="topbar">
+    <div>
+      <h1 style="font-size:1.5rem;margin:0">Account settings</h1>
+      <p class="sc-text-muted sc-text-small" style="margin:0">Manage your profile and notification preferences.</p>
+    </div>
+    <button class="sc-button sc-button-outline" type="button" id="theme-toggle">Toggle dark</button>
+  </div>
+
+  <form class="panel" id="settings-form" novalidate>
+    <div class="sc-field-group">
+
+      <!-- Row 1: two fields side by side (Phase 1 grid + Phase 2 field) -->
+      <div class="sc-grid sc-grid-small">
+        <div class="sc-width-1-2@s">
+          <div class="sc-field">
+            <label class="sc-label" for="name">Full name</label>
+            <input class="sc-input" id="name" type="text" placeholder="Jane Doe" value="Jane Doe">
+          </div>
+        </div>
+        <div class="sc-width-1-2@s">
+          <!-- Error state -->
+          <div class="sc-field">
+            <label class="sc-label" for="email">Email</label>
+            <input class="sc-input" id="email" type="email" value="jane@" aria-invalid="true" aria-describedby="email-error">
+            <p class="sc-field-error" id="email-error">Please enter a valid email address.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input group with addons -->
+      <div class="sc-field">
+        <label class="sc-label" for="website">Website</label>
+        <div class="sc-input-group">
+          <span class="sc-input-group-addon">https://</span>
+          <input class="sc-input-group-input" id="website" type="text" placeholder="example.com">
+          <span class="sc-input-group-addon">.com</span>
+        </div>
+        <p class="sc-field-description">Shown on your public profile.</p>
+      </div>
+
+      <!-- Select (custom listbox) + textarea -->
+      <div class="sc-grid sc-grid-small">
+        <div class="sc-width-1-3@s">
+          <div class="sc-field">
+            <label class="sc-label" id="role-label">Role</label>
+            <div class="sc-listbox" data-sc-select>
+              <button class="sc-listbox-trigger" type="button" id="role" aria-labelledby="role-label role">
+                <span class="sc-listbox-value" data-placeholder="Select role">Editor</span>
+              </button>
+              <input type="hidden" name="role" value="editor">
+              <div class="sc-listbox-menu" role="listbox" aria-labelledby="role-label">
+                <div class="sc-listbox-option" role="option" data-value="admin">Admin</div>
+                <div class="sc-listbox-option" role="option" data-value="editor" aria-selected="true">Editor</div>
+                <div class="sc-listbox-option" role="option" data-value="viewer">Viewer</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sc-width-2-3@s">
+          <div class="sc-field">
+            <label class="sc-label" for="bio">Bio</label>
+            <textarea class="sc-textarea" id="bio" rows="3" placeholder="Tell us a little about yourself"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Native select -->
+      <div class="sc-field">
+        <label class="sc-label" for="tz">Time zone (native)</label>
+        <select class="sc-select" id="tz">
+          <option value="utc">UTC (Coordinated Universal Time)</option>
+          <option value="asia-jakarta" selected>Asia/Jakarta (WIB)</option>
+          <option value="america-new-york">America/New_York (EST)</option>
+        </select>
+      </div>
+
+      <!-- Radio group in a fieldset -->
+      <fieldset class="sc-fieldset">
+        <legend class="sc-legend">Plan</legend>
+        <p class="sc-field-description">Select the plan for this workspace.</p>
+        <div class="sc-field sc-field-horizontal">
+          <input class="sc-radio" type="radio" name="plan" id="plan-free" checked>
+          <label class="sc-label" for="plan-free">Free</label>
+        </div>
+        <div class="sc-field sc-field-horizontal">
+          <input class="sc-radio" type="radio" name="plan" id="plan-pro">
+          <label class="sc-label" for="plan-pro">Pro</label>
+        </div>
+        <div class="sc-field sc-field-horizontal">
+          <input class="sc-radio" type="radio" name="plan" id="plan-team" disabled>
+          <label class="sc-label" for="plan-team">Team (unavailable)</label>
+        </div>
+      </fieldset>
+
+      <!-- Checkboxes -->
+      <fieldset class="sc-fieldset">
+        <legend class="sc-legend">Notify me about</legend>
+        <div class="sc-field sc-field-horizontal">
+          <input class="sc-checkbox" type="checkbox" id="n-mentions" checked>
+          <label class="sc-label" for="n-mentions">Mentions</label>
+        </div>
+        <div class="sc-field sc-field-horizontal">
+          <input class="sc-checkbox" type="checkbox" id="n-reports">
+          <label class="sc-label" for="n-reports">Weekly reports</label>
+        </div>
+      </fieldset>
+
+      <!-- Switch -->
+      <div class="sc-field sc-field-horizontal sc-field-between">
+        <div>
+          <label class="sc-label" for="s-marketing">Marketing emails</label>
+          <p class="sc-field-description" style="margin:0">Receive product news and offers.</p>
+        </div>
+        <input class="sc-switch" type="checkbox" role="switch" id="s-marketing">
+      </div>
+
+      <!-- Actions -->
+      <div class="sc-field sc-field-horizontal">
+        <button class="sc-button" type="submit">Save changes</button>
+        <button class="sc-button sc-button-outline" type="reset">Cancel</button>
+        <button class="sc-button sc-button-destructive" type="button">Delete account</button>
+        <button class="sc-button" type="button" disabled>Disabled</button>
+      </div>
+
+    </div>
+  </form>
+
+  <!-- Button gallery: every variant and size -->
+  <div class="panel" style="margin-top:24px">
+    <div class="sc-flex sc-flex-wrap sc-flex-middle" style="gap:12px" id="button-gallery">
+      <button class="sc-button">Default</button>
+      <button class="sc-button sc-button-secondary">Secondary</button>
+      <button class="sc-button sc-button-destructive">Destructive</button>
+      <button class="sc-button sc-button-outline">Outline</button>
+      <button class="sc-button sc-button-ghost">Ghost</button>
+      <button class="sc-button sc-button-link">Link</button>
+      <button class="sc-button sc-button-small">Small</button>
+      <button class="sc-button sc-button-large">Large</button>
+      <button class="sc-button sc-button-icon" aria-label="Add">+</button>
+    </div>
+  </div>
+
+</div>
+<script src="../dist/slick.js"></script>
+<script>
+  document.getElementById('theme-toggle').addEventListener('click', function () {
+    document.documentElement.classList.toggle('sc-dark');
+  });
+</script>
+</body>
+</html>

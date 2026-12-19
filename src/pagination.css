@@ -1,0 +1,75 @@
+.sc-pagination {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.sc-pagination-list {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sc-pagination-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: var(--sc-radius-md);
+  background-color: transparent;
+  color: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sc-pagination-link:hover {
+  background-color: var(--sc-accent);
+  color: var(--sc-accent-foreground);
+}
+
+.sc-pagination-link:focus-visible {
+  border-color: var(--sc-ring);
+  box-shadow: 0 0 0 var(--sc-ring-width) color-mix(in oklab, var(--sc-ring) 50%, transparent);
+}
+
+.sc-pagination-link[aria-current="page"] {
+  border-color: var(--sc-border);
+  box-shadow: var(--sc-shadow-xs);
+  background-color: var(--sc-background);
+}
+
+.sc-dark .sc-pagination-link[aria-current="page"] {
+  border-color: var(--sc-input);
+  background-color: color-mix(in oklab, var(--sc-input) 30%, transparent);
+}
+
+.sc-pagination-link[aria-disabled="true"],
+.sc-pagination-link:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.sc-pagination-link svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.sc-pagination-ellipsis {
+  min-width: 36px;
+  text-align: center;
+  color: var(--sc-muted-foreground);
+}

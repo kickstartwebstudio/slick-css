@@ -1,0 +1,69 @@
+.sc-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sc-tabs-list {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  height: 36px;
+  padding: 3px;
+  border-radius: var(--sc-radius-lg);
+  background-color: var(--sc-muted);
+  color: var(--sc-muted-foreground);
+}
+
+.sc-tabs-trigger {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: calc(100% - 1px);
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--sc-radius-md);
+  background-color: transparent;
+  color: color-mix(in oklab, var(--sc-foreground) 60%, transparent);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sc-tabs-trigger[aria-selected="true"] {
+  background-color: var(--sc-background);
+  color: var(--sc-foreground);
+  box-shadow: var(--sc-shadow-xs);
+}
+
+.sc-dark .sc-tabs-trigger[aria-selected="true"] {
+  background-color: color-mix(in oklab, var(--sc-input) 30%, transparent);
+  border-color: var(--sc-input);
+}
+
+.sc-tabs-trigger:focus-visible {
+  border-color: var(--sc-ring);
+  box-shadow: 0 0 0 var(--sc-ring-width) color-mix(in oklab, var(--sc-ring) 50%, transparent);
+}
+
+.sc-tabs-trigger:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.sc-tabs-content {
+  flex: 1;
+  outline: none;
+}
+
+.sc-tabs-content[hidden] {
+  display: none;
+}

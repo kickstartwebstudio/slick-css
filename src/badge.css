@@ -1,0 +1,71 @@
+.sc-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: fit-content;
+  padding: 2px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--sc-radius-md);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.333;
+  white-space: nowrap;
+  text-decoration: none;
+  background-color: var(--sc-primary);
+  color: var(--sc-primary-foreground);
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+a.sc-badge:hover,
+button.sc-badge:hover {
+  background-color: color-mix(in oklab, var(--sc-primary) 90%, transparent);
+}
+
+.sc-badge-highlight {
+  background-color: var(--sc-highlight);
+  color: var(--sc-highlight-foreground);
+}
+
+a.sc-badge-highlight:hover,
+button.sc-badge-highlight:hover {
+  background-color: color-mix(in oklab, var(--sc-highlight) 90%, transparent);
+}
+
+.sc-badge-secondary {
+  background-color: var(--sc-secondary);
+  color: var(--sc-secondary-foreground);
+}
+
+a.sc-badge-secondary:hover,
+button.sc-badge-secondary:hover {
+  background-color: color-mix(in oklab, var(--sc-secondary) 90%, transparent);
+}
+
+.sc-badge-destructive {
+  background-color: var(--sc-destructive);
+  color: white;
+}
+
+.sc-dark .sc-badge-destructive {
+  background-color: color-mix(in oklab, var(--sc-destructive) 60%, transparent);
+}
+
+a.sc-badge-destructive:hover,
+button.sc-badge-destructive:hover {
+  background-color: color-mix(in oklab, var(--sc-destructive) 90%, transparent);
+}
+
+.sc-badge-outline {
+  background-color: transparent;
+  color: var(--sc-foreground);
+  border-color: var(--sc-border);
+}
+
+a.sc-badge-outline:hover,
+button.sc-badge-outline:hover {
+  background-color: var(--sc-accent);
+  color: var(--sc-accent-foreground);
+}

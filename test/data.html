@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slick CSS · Dummy data tools</title>
+  <link rel="stylesheet" href="../dist/slick.css">
+  <!-- TEMPORARY page frame, not part of the framework. -->
+  <style>.frame{max-width:1100px;margin:0 auto;padding:32px 20px}</style>
+</head>
+<body>
+<!-- Contract: every class and data-sc-* attribute on this page must work. Markup must not be edited. -->
+<div class="frame">
+  <div class="sc-flex sc-flex-between sc-flex-middle sc-margin-bottom">
+    <h1 style="font-size:1.5rem;margin:0">Customers</h1>
+    <button class="sc-button sc-button-outline" type="button" id="theme-toggle">Toggle dark</button>
+  </div>
+
+  <!-- DATA TABLE -->
+  <div class="sc-card sc-margin">
+    <div class="sc-card-header">
+      <div class="sc-card-title">All customers</div>
+      <div class="sc-card-description">Filter, sort, select and page through the list.</div>
+    </div>
+    <div class="sc-card-content">
+      <div class="sc-datatable" id="customers" data-sc-table data-sc-page-size="5">
+        <div class="sc-datatable-toolbar">
+          <input class="sc-input" type="search" placeholder="Filter customers…" aria-label="Filter customers" data-sc-table-filter style="max-width:280px">
+        </div>
+        <div class="sc-table-wrap">
+          <table class="sc-table">
+            <thead>
+              <tr>
+                <th style="width:40px"><input class="sc-checkbox" type="checkbox" aria-label="Select all rows" data-sc-table-select-all></th>
+                <th aria-sort="none"><button class="sc-table-sort" type="button" data-sc-sort="text">Name</button></th>
+                <th aria-sort="none"><button class="sc-table-sort" type="button" data-sc-sort="text">Role</button></th>
+                <th aria-sort="none"><button class="sc-table-sort" type="button" data-sc-sort="date">Joined</button></th>
+                <th class="sc-text-right" aria-sort="none"><button class="sc-table-sort" type="button" data-sc-sort="number">Spend</button></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><input class="sc-checkbox" type="checkbox" aria-label="Select row" data-sc-table-select></td><td>Olivia Martin</td><td>Admin</td><td data-sort-value="2024-03-14">Mar 14, 2024</td><td class="sc-text-right" data-sort-value="1250.5">$1,250.50</td></tr>
+              <tr><td><input class="sc-checkbox" type="checkbox" aria-label="Select row" data-sc-table-select></td><td>Jackson Lee</td><td>Editor</td><td data-sort-value="2023-11-02">Nov 2, 2023</td><td class="sc-text-right" data-sort-value="39">$39.00</td></tr>
+              <tr><td><input class="sc-checkbox" type="checkbox" aria-label="Select row" data-sc-table-select></td><td>Isabella Nguyen</td><td>Viewer</td><td data-sort-value="2024-07-21">Jul 21, 2024</td><td class="sc-text-right" data-sort-value="299">$299.00</td></tr>
+              <tr><td><input class="sc-checkbox" type="checkbox" aria-label="Select row" data-sc-table-select></td><td>William Kim</td><td>Editor</td><td data-sort-value="2022-01-30">Jan 30, 2022</td><td class="sc-text-right" data-sort-value="99">$99.00</td></tr>
+              <tr><td><input class="sc-checkbox" type="checkbox" aria-label="Select row" data-sc-table-select></td><td>Sofia Davis</td><td>Admin</td><td data-sort-value="2025-02-08">Feb 8, 2025</td><td class="sc-text-right" data-sort-value="2400">$2,400.00</td></tr>
+              <tr><td><input class="sc-checkbox" type="checkbox" aria-label="Select row" data-sc-table-select></td><td>Noah Brown</td><td>Viewer</td><td data-sort-value="2023-05-19">May 19, 2023</td><td class="sc-text-right" data-sort-value="15.25">$15.25</td></tr>
+              <tr><td><input class="sc-checkbox" type="checkbox" aria-label="Select row" data-sc-table-select></td><td>Emma Wilson</td><td>Editor</td><td data-sort-value="2024-09-01">Sep 1, 2024</td><td class="sc-text-right" data-sort-value="610">$610.00</td></tr>
+              <tr><td><input class="sc-checkbox" type="checkbox" aria-label="Select row" data-sc-table-select></td><td>Liam Garcia</td><td>Viewer</td><td data-sort-value="2021-12-12">Dec 12, 2021</td><td class="sc-text-right" data-sort-value="8">$8.00</td></tr>
+              <tr><td><input class="sc-checkbox" type="checkbox" aria-label="Select row" data-sc-table-select></td><td>Ava Johnson</td><td>Admin</td><td data-sort-value="2024-04-04">Apr 4, 2024</td><td class="sc-text-right" data-sort-value="74.99">$74.99</td></tr>
+              <tr><td><input class="sc-checkbox" type="checkbox" aria-label="Select row" data-sc-table-select></td><td>Lucas Silva</td><td>Editor</td><td data-sort-value="2023-08-23">Aug 23, 2023</td><td class="sc-text-right" data-sort-value="520">$520.00</td></tr>
+              <tr><td><input class="sc-checkbox" type="checkbox" aria-label="Select row" data-sc-table-select></td><td>Mia Anderson</td><td>Viewer</td><td data-sort-value="2022-06-06">Jun 6, 2022</td><td class="sc-text-right" data-sort-value="1200">$1,200.00</td></tr>
+              <tr><td><input class="sc-checkbox" type="checkbox" aria-label="Select row" data-sc-table-select></td><td>Ethan Moore</td><td>Admin</td><td data-sort-value="2025-01-17">Jan 17, 2025</td><td class="sc-text-right" data-sort-value="3.5">$3.50</td></tr>
+              <tr class="sc-datatable-empty" hidden><td colspan="5" class="sc-text-center sc-text-muted">No results.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sc-datatable-footer">
+          <span class="sc-text-small sc-text-muted" data-sc-table-count>0 of 12 row(s) selected.</span>
+          <nav class="sc-pagination" aria-label="Pagination" data-sc-table-pages></nav>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SELECT + COMBOBOX in a form -->
+  <form class="sc-card sc-margin" id="prefs" novalidate>
+    <div class="sc-card-header">
+      <div class="sc-card-title">Preferences</div>
+      <div class="sc-card-description">Custom select and combobox, both submit with the form.</div>
+    </div>
+    <div class="sc-card-content">
+      <div class="sc-grid sc-grid-small sc-child-width-1-1 sc-child-width-1-2@s">
+        <div>
+          <div class="sc-field">
+            <label class="sc-label" id="country-label">Country</label>
+            <div class="sc-listbox" data-sc-select>
+              <button class="sc-listbox-trigger" type="button" id="country-btn" aria-labelledby="country-label country-btn">
+                <span class="sc-listbox-value" data-placeholder="Select a country">Select a country</span>
+              </button>
+              <input type="hidden" name="country" value="">
+              <div class="sc-listbox-menu" role="listbox" aria-labelledby="country-label">
+                <div class="sc-listbox-group" role="group" aria-label="Asia">
+                  <div class="sc-listbox-group-label">Asia</div>
+                  <div class="sc-listbox-option" role="option" data-value="id">Indonesia</div>
+                  <div class="sc-listbox-option" role="option" data-value="jp">Japan</div>
+                  <div class="sc-listbox-option" role="option" data-value="sg">Singapore</div>
+                </div>
+                <div class="sc-listbox-group" role="group" aria-label="Europe">
+                  <div class="sc-listbox-group-label">Europe</div>
+                  <div class="sc-listbox-option" role="option" data-value="de">Germany</div>
+                  <div class="sc-listbox-option" role="option" data-value="fr" aria-disabled="true">France (unavailable)</div>
+                  <div class="sc-listbox-option" role="option" data-value="nl">Netherlands</div>
+                </div>
+              </div>
+            </div>
+            <p class="sc-field-description">Used for tax and currency.</p>
+          </div>
+        </div>
+        <div>
+          <div class="sc-field">
+            <label class="sc-label" id="fw-label">Framework</label>
+            <div class="sc-listbox" data-sc-combobox>
+              <button class="sc-listbox-trigger" type="button" id="fw-btn" aria-labelledby="fw-label fw-btn">
+                <span class="sc-listbox-value" data-placeholder="Select framework…">Select framework…</span>
+              </button>
+              <input type="hidden" name="framework" value="">
+              <div class="sc-listbox-menu" role="listbox" aria-labelledby="fw-label">
+                <input class="sc-listbox-search" type="text" placeholder="Search framework…" aria-label="Search framework" autocomplete="off">
+                <div class="sc-listbox-options">
+                  <div class="sc-listbox-option" role="option" data-value="laravel">Laravel</div>
+                  <div class="sc-listbox-option" role="option" data-value="livewire">Livewire</div>
+                  <div class="sc-listbox-option" role="option" data-value="vue">Vue</div>
+                  <div class="sc-listbox-option" role="option" data-value="react">React</div>
+                  <div class="sc-listbox-option" role="option" data-value="svelte">Svelte</div>
+                  <div class="sc-listbox-option" role="option" data-value="astro">Astro</div>
+                </div>
+                <div class="sc-listbox-empty" hidden>No framework found.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sc-card-footer" style="gap:8px">
+      <button class="sc-button" type="submit">Save</button>
+      <button class="sc-button sc-button-outline" type="reset">Reset</button>
+      <span class="sc-text-small sc-text-muted" id="form-out" aria-live="polite"></span>
+    </div>
+  </form>
+
+  <!-- CHARTS (Chart.js + slick-chart.js add-on) -->
+  <div class="sc-grid sc-grid-small sc-child-width-1-1 sc-child-width-1-2@m">
+    <div>
+      <div class="sc-card">
+        <div class="sc-card-header">
+          <div class="sc-card-title">Revenue by month</div>
+          <div class="sc-card-description">Bar chart, declarative config.</div>
+        </div>
+        <div class="sc-card-content">
+          <div class="sc-chart"><canvas id="chart-bar" data-sc-chart='{"type":"bar","data":{"labels":["Jan","Feb","Mar","Apr","May","Jun"],"datasets":[{"label":"Desktop","data":[186,305,237,73,209,214]},{"label":"Mobile","data":[80,200,120,190,130,140]}]}}'></canvas></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="sc-card">
+        <div class="sc-card-header">
+          <div class="sc-card-title">Visitors</div>
+          <div class="sc-card-description">Line chart, created from JavaScript.</div>
+        </div>
+        <div class="sc-card-content">
+          <div class="sc-chart"><canvas id="chart-line"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../node_modules/chart.js/dist/chart.umd.js"></script>
+<script src="../dist/slick.js"></script>
+<script src="../dist/slick-table.js"></script>
+<script src="../dist/slick-chart.js"></script>
+<script>
+  document.getElementById('theme-toggle').addEventListener('click', function () {
+    document.documentElement.classList.toggle('sc-dark');
+  });
+  document.getElementById('prefs').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = new FormData(e.target);
+    document.getElementById('form-out').textContent = 'country=' + d.get('country') + ', framework=' + d.get('framework');
+  });
+  SlickCSS.chart('#chart-line', {
+    type: 'line',
+    data: { labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], datasets: [{ label: 'Visitors', data: [120, 190, 150, 220, 310, 280, 340] }] }
+  });
+</script>
+</body>
+</html>

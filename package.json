@@ -1,0 +1,37 @@
+{
+  "name": "slick-css",
+  "version": "0.5.0",
+  "description": "A lightweight, zero-build CSS framework with a flexible flexbox grid and clean neutral components, in plain HTML.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kickstartwebstudio/slick-css.git"
+  },
+  "homepage": "https://github.com/kickstartwebstudio/slick-css#readme",
+  "bugs": {
+    "url": "https://github.com/kickstartwebstudio/slick-css/issues"
+  },
+  "keywords": [
+    "css",
+    "css-framework",
+    "ui",
+    "components",
+    "grid",
+    "plain-html",
+    "theming"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "release:check": "npm run build && git diff --exit-code dist",
+    "test": "npm run build && node test/verify.mjs && node test/forms.mjs && node test/shell.mjs && node test/data.mjs && node test/fixes.mjs && node test/theme.mjs"
+  },
+  "devDependencies": {
+    "chart.js": "^4.6.3",
+    "esbuild": "^0.25.0",
+    "playwright": "^1.50.0"
+  }
+}

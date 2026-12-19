@@ -1,0 +1,76 @@
+@property --sc-cell-gap {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.sc-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sc-grid > * {
+  margin: 0;
+  min-width: 0;
+  --sc-cell-gap: 30px;
+}
+
+.sc-grid > * > :last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 1200px) {
+  .sc-grid {
+    gap: 40px;
+  }
+
+  .sc-grid > * {
+    --sc-cell-gap: 40px;
+  }
+}
+
+.sc-grid-small {
+  gap: 15px;
+}
+
+.sc-grid-small > * {
+  --sc-cell-gap: 15px;
+}
+
+.sc-grid-medium {
+  gap: 30px;
+}
+
+.sc-grid-medium > * {
+  --sc-cell-gap: 30px;
+}
+
+.sc-grid-large {
+  gap: 40px;
+}
+
+.sc-grid-large > * {
+  --sc-cell-gap: 40px;
+}
+
+@media (min-width: 1200px) {
+  .sc-grid-large {
+    gap: 70px;
+  }
+
+  .sc-grid-large > * {
+    --sc-cell-gap: 70px;
+  }
+}
+
+.sc-grid-collapse {
+  gap: 0px;
+}
+
+.sc-grid-collapse > * {
+  --sc-cell-gap: 0px;
+}

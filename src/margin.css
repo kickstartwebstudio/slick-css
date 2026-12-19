@@ -1,0 +1,81 @@
+.sc-margin {
+  margin-bottom: 20px;
+}
+
+* + .sc-margin {
+  margin-top: 20px;
+}
+
+.sc-margin:last-child {
+  margin-bottom: 0;
+}
+
+.sc-margin-small {
+  margin-bottom: 10px;
+}
+
+* + .sc-margin-small {
+  margin-top: 10px;
+}
+
+.sc-margin-small:last-child {
+  margin-bottom: 0;
+}
+
+.sc-margin-medium {
+  margin-bottom: 40px;
+}
+
+* + .sc-margin-medium {
+  margin-top: 40px;
+}
+
+.sc-margin-medium:last-child {
+  margin-bottom: 0;
+}
+
+.sc-margin-large {
+  margin-bottom: 40px;
+}
+
+* + .sc-margin-large {
+  margin-top: 40px;
+}
+
+.sc-margin-large:last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 1200px) {
+  .sc-margin-large {
+    margin-bottom: 70px;
+  }
+
+  * + .sc-margin-large {
+    margin-top: 70px;
+  }
+
+  .sc-margin-large:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.sc-margin-top {
+  margin-top: 20px;
+}
+
+.sc-margin-bottom {
+  margin-bottom: 20px;
+}
+
+.sc-margin-remove {
+  margin: 0 !important;
+}
+
+.sc-margin-remove-top {
+  margin-top: 0 !important;
+}
+
+.sc-margin-remove-bottom {
+  margin-bottom: 0 !important;
+}

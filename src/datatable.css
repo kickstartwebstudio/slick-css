@@ -1,0 +1,88 @@
+.sc-datatable {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.sc-datatable-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sc-datatable-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.sc-datatable-footer .sc-pagination {
+  width: auto;
+  margin-left: auto;
+}
+
+.sc-table-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 -8px;
+  padding: 0 8px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--sc-radius-md);
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sc-table-sort:hover {
+  background-color: var(--sc-accent);
+  color: var(--sc-accent-foreground);
+}
+
+.sc-table-sort:focus-visible {
+  box-shadow: 0 0 0 var(--sc-ring-width) color-mix(in oklab, var(--sc-ring) 50%, transparent);
+}
+
+.sc-table-sort::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sc-table-sort:hover::after {
+  opacity: 0.4;
+}
+
+th[aria-sort="ascending"] .sc-table-sort::after {
+  opacity: 1;
+  transform: translateY(2px) rotate(-135deg);
+}
+
+th[aria-sort="descending"] .sc-table-sort::after {
+  opacity: 1;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.sc-datatable-empty[hidden],
+.sc-table tbody tr[hidden] {
+  display: none;
+}

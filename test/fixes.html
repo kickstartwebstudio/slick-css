@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slick CSS · Phase 4.2 regression fixtures (F1–F5)</title>
+  <link rel="stylesheet" href="../dist/slick.css">
+  <!-- TEMPORARY page frame, not part of the framework. -->
+  <style>.frame{max-width:1100px;margin:0 auto;padding:32px 20px}</style>
+</head>
+<body>
+<!-- Contract: every class and data-sc-* attribute on this page must work. Do not edit this fixture's markup. -->
+<div class="frame">
+  <div class="sc-flex sc-flex-between sc-flex-middle sc-margin-bottom">
+    <h1 style="font-size:1.5rem;margin:0">Phase 4.2 Fixtures</h1>
+    <div class="sc-flex" style="gap:8px">
+      <button class="sc-button sc-button-outline" type="button" id="open-f1-dialog" data-sc-open="#f1-dialog">Open dialog</button>
+      <button class="sc-button sc-button-outline" type="button" id="toggle-scope-dark">Toggle chart dark</button>
+    </div>
+  </div>
+
+  <!-- F1a: 3-row table inside .sc-table-wrap with 4-item actions dropdown in the last row -->
+  <div class="sc-card sc-margin">
+    <div class="sc-card-header">
+      <div class="sc-card-title">Recent invoices (F1)</div>
+      <div class="sc-card-description">Row actions menu must not clip inside .sc-table-wrap.</div>
+    </div>
+    <div class="sc-card-content">
+      <div class="sc-table-wrap" id="f1-table-wrap">
+        <table class="sc-table">
+          <thead>
+            <tr><th>Invoice</th><th>Customer</th><th class="sc-text-right">Actions</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>INV-001</td>
+              <td>PT Nusantara</td>
+              <td class="sc-text-right">
+                <div class="sc-dropdown sc-dropdown-end" data-sc-dropdown id="row1-dropdown">
+                  <button class="sc-button sc-button-outline sc-button-small" type="button" data-sc-dropdown-toggle aria-haspopup="menu" aria-expanded="false">Actions</button>
+                  <div class="sc-dropdown-menu" role="menu">
+                    <button class="sc-dropdown-item" role="menuitem" type="button">View</button>
+                    <button class="sc-dropdown-item" role="menuitem" type="button">Edit</button>
+                    <button class="sc-dropdown-item" role="menuitem" type="button">Download</button>
+                    <button class="sc-dropdown-item sc-dropdown-item-destructive" role="menuitem" type="button">Delete</button>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>INV-002</td>
+              <td>CV Sinar Jaya</td>
+              <td class="sc-text-right">
+                <div class="sc-dropdown sc-dropdown-end" data-sc-dropdown id="row2-dropdown">
+                  <button class="sc-button sc-button-outline sc-button-small" type="button" data-sc-dropdown-toggle aria-haspopup="menu" aria-expanded="false">Actions</button>
+                  <div class="sc-dropdown-menu" role="menu">
+                    <button class="sc-dropdown-item" role="menuitem" type="button">View</button>
+                    <button class="sc-dropdown-item" role="menuitem" type="button">Edit</button>
+                    <button class="sc-dropdown-item" role="menuitem" type="button">Download</button>
+                    <button class="sc-dropdown-item sc-dropdown-item-destructive" role="menuitem" type="button">Delete</button>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>INV-003</td>
+              <td>UD Merdeka</td>
+              <td class="sc-text-right">
+                <div class="sc-dropdown sc-dropdown-end" data-sc-dropdown id="row3-dropdown">
+                  <button class="sc-button sc-button-outline sc-button-small" type="button" data-sc-dropdown-toggle aria-haspopup="menu" aria-expanded="false" id="row3-actions-btn">Actions</button>
+                  <div class="sc-dropdown-menu" role="menu" id="row3-menu">
+                    <button class="sc-dropdown-item" role="menuitem" type="button">View</button>
+                    <button class="sc-dropdown-item" role="menuitem" type="button">Edit</button>
+                    <button class="sc-dropdown-item" role="menuitem" type="button">Download</button>
+                    <button class="sc-dropdown-item sc-dropdown-item-destructive" role="menuitem" type="button" id="row3-item-last">Delete</button>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- F2: Numeric sort table with Indonesian and mixed formats, NO data-sort-value -->
+  <div class="sc-card sc-margin">
+    <div class="sc-card-header">
+      <div class="sc-card-title">Numeric formats (F2)</div>
+      <div class="sc-card-description">No data-sort-value on cells.</div>
+    </div>
+    <div class="sc-card-content">
+      <div class="sc-datatable" id="num-table" data-sc-table data-sc-page-size="20">
+        <div class="sc-table-wrap">
+          <table class="sc-table">
+            <thead>
+              <tr>
+                <th>Label</th>
+                <th class="sc-text-right" aria-sort="none"><button class="sc-table-sort" type="button" data-sc-sort="number" id="num-sort-btn">Amount</button></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>id-million</td><td class="sc-text-right">Rp 1.500.000</td></tr>
+              <tr><td>id-12m</td><td class="sc-text-right">Rp 12.000.000</td></tr>
+              <tr><td>id-250k</td><td class="sc-text-right">Rp 250.000</td></tr>
+              <tr><td>id-999</td><td class="sc-text-right">Rp 999</td></tr>
+              <tr><td>id-decimal</td><td class="sc-text-right">Rp 1.500.000,50</td></tr>
+              <tr><td>us-currency</td><td class="sc-text-right">$1,250.50</td></tr>
+              <tr><td>plain-decimal</td><td class="sc-text-right">1250.5</td></tr>
+              <tr><td>neg-thousands</td><td class="sc-text-right">-3.200</td></tr>
+              <tr><td>acct-negative</td><td class="sc-text-right">(1,200.00)</td></tr>
+              <tr><td>percent</td><td class="sc-text-right">12%</td></tr>
+              <tr><td>sub-one</td><td class="sc-text-right">0.125</td></tr>
+              <tr><td>empty-dash</td><td class="sc-text-right">—</td></tr>
+              <tr class="sc-datatable-empty" hidden><td colspan="2" class="sc-text-center sc-text-muted">No results.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- F3: Required select, required combobox, and disabled select inside a native-validated form -->
+  <form class="sc-card sc-margin" id="req-form">
+    <div class="sc-card-header">
+      <div class="sc-card-title">Validation &amp; disabled state (F3)</div>
+      <div class="sc-card-description">Required listboxes block submit; disabled listbox omits its value.</div>
+    </div>
+    <div class="sc-card-content">
+      <div class="sc-grid sc-grid-small sc-child-width-1-1 sc-child-width-1-3@m">
+        <div>
+          <div class="sc-field">
+            <label class="sc-label" id="dept-label">Department</label>
+            <div class="sc-listbox" data-sc-select id="req-select">
+              <button class="sc-listbox-trigger" type="button" id="req-select-btn" aria-labelledby="dept-label req-select-btn">
+                <span class="sc-listbox-value" data-placeholder="Select department">Select department</span>
+              </button>
+              <input type="hidden" name="department" value="" required>
+              <div class="sc-listbox-menu" role="listbox" aria-labelledby="dept-label">
+                <div class="sc-listbox-option" role="option" data-value="eng">Engineering</div>
+                <div class="sc-listbox-option" role="option" data-value="design">Design</div>
+                <div class="sc-listbox-option" role="option" data-value="ops">Operations</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="sc-field">
+            <label class="sc-label" id="city-label">City</label>
+            <div class="sc-listbox" data-sc-combobox id="req-combo">
+              <button class="sc-listbox-trigger" type="button" id="req-combo-btn" aria-labelledby="city-label req-combo-btn">
+                <span class="sc-listbox-value" data-placeholder="Select city…">Select city…</span>
+              </button>
+              <input type="hidden" name="city" value="" required>
+              <div class="sc-listbox-menu" role="listbox" aria-labelledby="city-label">
+                <input class="sc-listbox-search" type="text" placeholder="Search city…" aria-label="Search city" autocomplete="off">
+                <div class="sc-listbox-options">
+                  <div class="sc-listbox-option" role="option" data-value="jkt">Jakarta</div>
+                  <div class="sc-listbox-option" role="option" data-value="bdg">Bandung</div>
+                  <div class="sc-listbox-option" role="option" data-value="sby">Surabaya</div>
+                </div>
+                <div class="sc-listbox-empty" hidden>No city found.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="sc-field">
+            <label class="sc-label" id="locked-label">Locked field</label>
+            <div class="sc-listbox" data-sc-select id="dis-select">
+              <button class="sc-listbox-trigger" type="button" id="dis-select-btn" aria-labelledby="locked-label dis-select-btn" disabled>
+                <span class="sc-listbox-value" data-placeholder="Locked">Locked</span>
+              </button>
+              <input type="hidden" name="locked" value="secret">
+              <div class="sc-listbox-menu" role="listbox" aria-labelledby="locked-label">
+                <div class="sc-listbox-option" role="option" data-value="secret" aria-selected="true">Secret</div>
+                <div class="sc-listbox-option" role="option" data-value="public">Public</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sc-card-footer" style="gap:8px">
+      <button class="sc-button" type="submit" id="req-submit">Submit</button>
+      <button class="sc-button sc-button-outline" type="reset" id="req-reset">Reset</button>
+      <span class="sc-text-small sc-text-muted" id="req-form-out" aria-live="polite"></span>
+    </div>
+  </form>
+
+  <!-- F5: Chart inside an ancestor container that toggles .sc-dark -->
+  <div id="chart-scope">
+    <div class="sc-card sc-margin">
+      <div class="sc-card-header">
+        <div class="sc-card-title">Scoped dark chart (F5)</div>
+        <div class="sc-card-description">Toggling .sc-dark on #chart-scope updates this chart; dialog scroll lock does not.</div>
+      </div>
+      <div class="sc-card-content">
+        <div class="sc-chart">
+          <canvas id="scoped-chart" data-sc-chart='{"type":"bar","data":{"labels":["Q1","Q2","Q3","Q4"],"datasets":[{"label":"Revenue","data":[120,240,180,310]}]}}'></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- F1b + F4: Dialog with an input (for drag-to-backdrop test) and a listbox (for overflow clipping test) -->
+<dialog class="sc-dialog" id="f1-dialog" aria-labelledby="f1-dialog-title">
+  <button class="sc-dialog-close" type="button" data-sc-close aria-label="Close">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+  <div class="sc-dialog-header">
+    <h2 class="sc-dialog-title" id="f1-dialog-title">Edit item</h2>
+    <p class="sc-dialog-description">Test dragging out of the input and opening a listbox inside a dialog.</p>
+  </div>
+  <div class="sc-field-group">
+    <div class="sc-field">
+      <label class="sc-label" for="f4-input">Notes</label>
+      <input class="sc-input" id="f4-input" type="text" value="Select this text and drag outside">
+    </div>
+    <div class="sc-field">
+      <label class="sc-label" id="dlg-cat-label">Category</label>
+      <div class="sc-listbox" data-sc-select id="dialog-select">
+        <button class="sc-listbox-trigger" type="button" id="dialog-select-btn" aria-labelledby="dlg-cat-label dialog-select-btn">
+          <span class="sc-listbox-value" data-placeholder="Pick category">Pick category</span>
+        </button>
+        <input type="hidden" name="category" value="">
+        <div class="sc-listbox-menu" role="listbox" aria-labelledby="dlg-cat-label" id="dialog-select-menu">
+          <div class="sc-listbox-option" role="option" data-value="a">Alpha</div>
+          <div class="sc-listbox-option" role="option" data-value="b">Beta</div>
+          <div class="sc-listbox-option" role="option" data-value="c">Gamma</div>
+          <div class="sc-listbox-option" role="option" data-value="d">Delta</div>
+          <div class="sc-listbox-option" role="option" data-value="e">Epsilon</div>
+          <div class="sc-listbox-option" role="option" data-value="f" id="dialog-select-last">Zeta</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sc-dialog-footer">
+    <button class="sc-button sc-button-outline" type="button" data-sc-close>Close</button>
+  </div>
+</dialog>
+
+<script src="../node_modules/chart.js/dist/chart.umd.js"></script>
+<script src="../dist/slick.js"></script>
+<script src="../dist/slick-table.js"></script>
+<script src="../dist/slick-chart.js"></script>
+<script>
+  window.__submitCount = 0;
+  document.getElementById("req-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    window.__submitCount += 1;
+    var fd = new FormData(e.target);
+    var pairs = [];
+    fd.forEach(function (v, k) { pairs.push(k + "=" + v); });
+    document.getElementById("req-form-out").textContent = pairs.join(", ");
+  });
+  document.getElementById("toggle-scope-dark").addEventListener("click", function () {
+    document.getElementById("chart-scope").classList.toggle("sc-dark");
+  });
+</script>
+</body>
+</html>

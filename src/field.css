@@ -1,0 +1,73 @@
+.sc-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+}
+
+.sc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.sc-field-horizontal {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.sc-field-between {
+  justify-content: space-between;
+}
+
+.sc-field-between > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sc-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  line-height: 1;
+  font-weight: 500;
+  user-select: none;
+}
+
+.sc-field:has(:disabled) .sc-label {
+  opacity: 0.5;
+}
+
+.sc-field-description {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--sc-muted-foreground);
+}
+
+.sc-field-error {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--sc-destructive);
+}
+
+.sc-fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sc-legend {
+  padding: 0;
+  margin-bottom: 12px;
+  font-size: 1rem;
+  font-weight: 500;
+}

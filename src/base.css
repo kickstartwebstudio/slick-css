@@ -1,0 +1,60 @@
+:where(*, *::before, *::after) {
+  box-sizing: border-box;
+}
+
+:where(body) {
+  margin: 0;
+  background-color: var(--sc-background);
+  color: var(--sc-foreground);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+  margin: 0 0 0.5em;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+:where(h1) { font-size: 2.25rem; }
+:where(h2) { font-size: 1.875rem; }
+:where(h3) { font-size: 1.5rem; }
+:where(h4) { font-size: 1.25rem; }
+:where(h5) { font-size: 1.125rem; }
+:where(h6) { font-size: 1rem; }
+
+:where(p, ul, ol) {
+  margin: 0 0 1rem;
+}
+
+:where(a) {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+:where(img, video) {
+  max-width: 100%;
+  height: auto;
+}
+
+:where(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+}
+
+:where(:focus-visible) {
+  outline: 3px solid color-mix(in oklab, var(--sc-ring) 50%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+.sc-scroll-locked {
+  overflow: hidden;
+}

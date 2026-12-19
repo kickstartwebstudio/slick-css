@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slick CSS · Phase 5A Theme Matrix</title>
+  <link rel="stylesheet" href="../dist/slick.css">
+  <!-- TEMPORARY page frame, not part of the framework. -->
+  <style>.frame{max-width:1100px;margin:0 auto;padding:32px 20px}</style>
+</head>
+<body>
+<!-- Contract: every class and data-sc-* attribute on this page must work. Do not edit this fixture's markup. -->
+<div class="frame">
+  <div class="sc-flex sc-flex-between sc-flex-middle sc-margin-bottom">
+    <h1 style="font-size:1.5rem;margin:0">Theme Matrix</h1>
+    <button class="sc-button sc-button-outline" type="button" id="open-theme-dialog" data-sc-open="#theme-dialog">Open dialog</button>
+  </div>
+
+  <!-- 1. Main page-level showcase (inherits theme/dark from <html> or <body>) -->
+  <section id="stage-root" class="sc-card sc-margin">
+    <div class="sc-card-header">
+      <div class="sc-card-title">Page-level theme target</div>
+      <div class="sc-card-description">Reflects default, themed, dark, and themed-dark on html or body.</div>
+      <div class="sc-card-action">
+        <span class="sc-badge" id="root-badge-primary">Primary</span>
+        <span class="sc-badge sc-badge-highlight" id="root-badge-highlight">Highlight</span>
+      </div>
+    </div>
+    <div class="sc-card-content">
+      <div class="sc-flex sc-flex-wrap sc-flex-middle sc-margin-bottom" style="gap:10px">
+        <button class="sc-button" type="button" id="root-btn-primary">Primary</button>
+        <button class="sc-button sc-button-highlight" type="button" id="root-btn-highlight">Highlight</button>
+        <button class="sc-button sc-button-outline" type="button" id="root-btn-outline">Outline</button>
+        <a class="sc-link" href="#stage-root" id="root-link">Read the guide</a>
+      </div>
+      <div class="sc-field sc-margin-bottom">
+        <label class="sc-label" for="root-input">Focus ring check</label>
+        <input class="sc-input" id="root-input" type="text" value="Sample text">
+      </div>
+      <div class="sc-chart sc-chart-small">
+        <canvas id="theme-chart" data-sc-chart='{"type":"bar","data":{"labels":["A","B","C"],"datasets":[{"label":"Series 1","data":[40,75,55]},{"label":"Series 2","data":[25,50,65]}]}}'></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Dark section nested inside a light (possibly themed) page -->
+  <section id="nested-dark" class="sc-dark sc-margin" style="padding:20px;border-radius:var(--sc-radius-xl)">
+    <div class="sc-card" id="nested-dark-card">
+      <div class="sc-card-header">
+        <div class="sc-card-title">Dark section inside light page</div>
+        <div class="sc-card-description">Must use theme dark tokens when an ancestor has data-sc-theme.</div>
+      </div>
+      <div class="sc-card-content">
+        <div class="sc-flex sc-flex-wrap sc-flex-middle" style="gap:10px">
+          <button class="sc-button" type="button" id="nd-btn-primary">Primary</button>
+          <button class="sc-button sc-button-highlight" type="button" id="nd-btn-highlight">Highlight</button>
+          <span class="sc-badge sc-badge-highlight" id="nd-badge-highlight">New</span>
+          <a class="sc-link" href="#nested-dark" id="nd-link">Guide link</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Two different themes side by side -->
+  <div class="sc-grid sc-grid-small sc-child-width-1-1 sc-child-width-1-2@m sc-margin">
+    <div>
+      <section id="side-a" data-sc-theme="ocean" class="sc-card">
+        <div class="sc-card-header">
+          <div class="sc-card-title">Theme A (ocean)</div>
+          <div class="sc-card-description">Scoped via data-sc-theme="ocean".</div>
+        </div>
+        <div class="sc-card-content">
+          <div class="sc-flex sc-flex-wrap sc-flex-middle" style="gap:10px">
+            <button class="sc-button" type="button" id="a-btn-primary">Primary</button>
+            <button class="sc-button sc-button-highlight" type="button" id="a-btn-highlight">Highlight</button>
+            <span class="sc-badge sc-badge-highlight" id="a-badge-highlight">Ocean</span>
+            <a class="sc-link" href="#side-a" id="a-link">Ocean link</a>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div>
+      <section id="side-b" data-sc-theme="forest" class="sc-card">
+        <div class="sc-card-header">
+          <div class="sc-card-title">Theme B (forest)</div>
+          <div class="sc-card-description">Scoped via data-sc-theme="forest".</div>
+        </div>
+        <div class="sc-card-content">
+          <div class="sc-flex sc-flex-wrap sc-flex-middle" style="gap:10px">
+            <button class="sc-button" type="button" id="b-btn-primary">Primary</button>
+            <button class="sc-button sc-button-highlight" type="button" id="b-btn-highlight">Highlight</button>
+            <span class="sc-badge sc-badge-highlight" id="b-badge-highlight">Forest</span>
+            <a class="sc-link" href="#side-b" id="b-link">Forest link</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 4. Themed section nested inside a dark ancestor -->
+  <section id="dark-host" class="sc-dark sc-margin" style="padding:20px;border-radius:var(--sc-radius-xl)">
+    <div id="nested-themed" data-sc-theme="ocean" class="sc-card">
+      <div class="sc-card-header">
+        <div class="sc-card-title">Themed section inside dark ancestor</div>
+        <div class="sc-card-description">.sc-dark [data-sc-theme="ocean"] must resolve to ocean dark tokens.</div>
+      </div>
+      <div class="sc-card-content">
+        <div class="sc-flex sc-flex-wrap sc-flex-middle" style="gap:10px">
+          <button class="sc-button" type="button" id="dt-btn-primary">Primary</button>
+          <button class="sc-button sc-button-highlight" type="button" id="dt-btn-highlight">Highlight</button>
+          <a class="sc-link" href="#dark-host" id="dt-link">Dark themed link</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Dialog for F5 non-regression (sc-scroll-locked must trigger 0 chart updates) -->
+<dialog class="sc-dialog" id="theme-dialog" aria-labelledby="td-title">
+  <div class="sc-dialog-header">
+    <h2 class="sc-dialog-title" id="td-title">Scroll-lock check</h2>
+    <p class="sc-dialog-description">Opening and closing this dialog must cause 0 chart updates.</p>
+  </div>
+  <div class="sc-dialog-footer">
+    <button class="sc-button sc-button-outline" type="button" data-sc-close>Close</button>
+  </div>
+</dialog>
+
+<script src="../node_modules/chart.js/dist/chart.umd.js"></script>
+<script src="../dist/slick.js"></script>
+<script src="../dist/slick-chart.js"></script>
+</body>
+</html>
