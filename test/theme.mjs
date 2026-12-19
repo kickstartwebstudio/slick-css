@@ -460,14 +460,19 @@ try {
 
     // B2: Theme x mode matrix
     await runAsyncCheck("B2a. Ocean light on <html>", async () => {
+      const expectedPrimary = await resolveCssColor(ocean.tokens.light["--sc-primary"]);
       await page.evaluate(() => {
         document.documentElement.classList.remove("sc-dark");
         document.documentElement.setAttribute("data-sc-theme", "ocean");
         document.body.removeAttribute("data-sc-theme");
       });
-      await page.waitForTimeout(220);
-
-      const expectedPrimary = await resolveCssColor(ocean.tokens.light["--sc-primary"]);
+      await page.waitForFunction(
+        (exp) =>
+          getComputedStyle(document.querySelector("#root-btn-primary")).backgroundColor === exp &&
+          document.getAnimations().every((a) => a.playState !== "running"),
+        expectedPrimary,
+        { timeout: 3000 }
+      );
       const expectedHighlight = await resolveCssColor(ocean.tokens.light["--sc-highlight"]);
       const expectedHighlightText = await resolveCssColor(ocean.tokens.light["--sc-highlight-text"]);
       const expectedBorder = await resolveCssColor(ocean.tokens.light["--sc-border"]);
@@ -506,43 +511,65 @@ try {
     });
 
     await runAsyncCheck("B2b. Ocean dark on <html>", async () => {
+      const expectedDarkPrimary = await resolveCssColor(ocean.tokens.dark["--sc-primary"]);
       await page.evaluate(() => {
         document.documentElement.classList.add("sc-dark");
         document.documentElement.setAttribute("data-sc-theme", "ocean");
       });
-      await page.waitForTimeout(220);
-      const expectedDarkPrimary = await resolveCssColor(ocean.tokens.dark["--sc-primary"]);
+      await page.waitForFunction(
+        (exp) =>
+          getComputedStyle(document.querySelector("#root-btn-primary")).backgroundColor === exp &&
+          document.getAnimations().every((a) => a.playState !== "running"),
+        expectedDarkPrimary,
+        { timeout: 3000 }
+      );
       const btnPrimary = await getStyles("#root-btn-primary");
       assert.equal(btnPrimary.bg, expectedDarkPrimary);
       await page.screenshot({ path: resolve("test/screenshots/theme-matrix-dark.png"), fullPage: true });
     });
 
     await runAsyncCheck("B2c. Ocean light & dark on <body>", async () => {
+      const expectedLightPrimary = await resolveCssColor(ocean.tokens.light["--sc-primary"]);
       await page.evaluate(() => {
         document.documentElement.classList.remove("sc-dark");
         document.documentElement.removeAttribute("data-sc-theme");
         document.body.setAttribute("data-sc-theme", "ocean");
       });
-      await page.waitForTimeout(220);
-      const expectedLightPrimary = await resolveCssColor(ocean.tokens.light["--sc-primary"]);
+      await page.waitForFunction(
+        (exp) => getComputedStyle(document.querySelector("#root-btn-primary")).backgroundColor === exp,
+        expectedLightPrimary,
+        { timeout: 3000 }
+      );
       assert.equal((await getStyles("#root-btn-primary")).bg, expectedLightPrimary);
 
+      const expectedDarkPrimary = await resolveCssColor(ocean.tokens.dark["--sc-primary"]);
       await page.evaluate(() => {
         document.documentElement.classList.add("sc-dark");
       });
-      await page.waitForTimeout(220);
-      const expectedDarkPrimary = await resolveCssColor(ocean.tokens.dark["--sc-primary"]);
+      await page.waitForFunction(
+        (exp) => getComputedStyle(document.querySelector("#root-btn-primary")).backgroundColor === exp,
+        expectedDarkPrimary,
+        { timeout: 3000 }
+      );
       assert.equal((await getStyles("#root-btn-primary")).bg, expectedDarkPrimary);
     });
 
     await runAsyncCheck("B2d. Nested dark section inside light themed page (#nested-dark)", async () => {
+      const expectedDarkPrimary = await resolveCssColor(ocean.tokens.dark["--sc-primary"]);
       await page.evaluate(() => {
         document.body.removeAttribute("data-sc-theme");
         document.documentElement.classList.remove("sc-dark");
         document.documentElement.setAttribute("data-sc-theme", "ocean");
       });
-      await page.waitForTimeout(220);
-      const expectedDarkPrimary = await resolveCssColor(ocean.tokens.dark["--sc-primary"]);
+      const expectedLightPrimary = await resolveCssColor(ocean.tokens.light["--sc-primary"]);
+      await page.waitForFunction(
+        ([expLight, expDark]) =>
+          getComputedStyle(document.querySelector("#root-btn-primary")).backgroundColor === expLight &&
+          getComputedStyle(document.querySelector("#nd-btn-primary")).backgroundColor === expDark &&
+          document.getAnimations().every((a) => a.playState !== "running"),
+        [expectedLightPrimary, expectedDarkPrimary],
+        { timeout: 3000 }
+      );
       const ndBtn = await getStyles("#nd-btn-primary");
       assert.equal(ndBtn.bg, expectedDarkPrimary);
     });
@@ -554,6 +581,16 @@ try {
     });
 
     await runAsyncCheck("B2f. Two themes side by side (#side-a ocean vs #side-b forest)", async () => {
+      const expOcean = await resolveCssColor(ocean.tokens.light["--sc-primary"]);
+      const expForest = await resolveCssColor(forest.tokens.light["--sc-primary"]);
+      await page.waitForFunction(
+        ([a, b]) =>
+          getComputedStyle(document.querySelector("#a-btn-primary")).backgroundColor === a &&
+          getComputedStyle(document.querySelector("#b-btn-primary")).backgroundColor === b &&
+          document.getAnimations().every((anim) => anim.playState !== "running"),
+        [expOcean, expForest],
+        { timeout: 3000 }
+      );
       const aPrimary = await getStyles("#a-btn-primary");
       const bPrimary = await getStyles("#b-btn-primary");
       const aHighlight = await getStyles("#a-btn-highlight");

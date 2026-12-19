@@ -113,7 +113,13 @@ try {
 
     if (mode === "dark") {
       await page.click("#theme-toggle");
-      await page.waitForTimeout(200);
+      await page.waitForFunction(
+        () =>
+          document.documentElement.classList.contains("sc-dark") &&
+          document.getAnimations().every((a) => a.playState !== "running"),
+        null,
+        { timeout: 3000 }
+      );
       const isDark = await page.evaluate(() =>
         document.documentElement.classList.contains("sc-dark")
       );
@@ -186,7 +192,13 @@ try {
     // 3. Focus #name via keyboard: box-shadow is not none, outline-style is none
     await page.focus("#theme-toggle");
     await page.keyboard.press("Tab");
-    await page.waitForTimeout(200);
+    await page.waitForFunction(
+      () =>
+        document.activeElement?.id === "name" &&
+        getComputedStyle(document.activeElement).boxShadow !== "none",
+      null,
+      { timeout: 3000 }
+    );
     const focusInfo = await page.evaluate(() => {
       const el = document.activeElement;
       const cs = getComputedStyle(el);
@@ -219,7 +231,17 @@ try {
     const offLeftGap = swOff.thumb.left - swOff.track.left;
 
     await page.click("#s-marketing");
-    await page.waitForTimeout(250);
+    await page.waitForFunction(
+      (expectedBg) => {
+        const el = document.getElementById("s-marketing");
+        return (
+          getComputedStyle(el).backgroundColor === expectedBg &&
+          el.getAnimations({ subtree: true }).every((a) => a.playState !== "running")
+        );
+      },
+      primaryColor,
+      { timeout: 3000 }
+    );
     const swOn = await measureSwitch(page);
     assert.equal(swOn.bg, primaryColor, `[${mode}] checked switch bg should be --sc-primary`);
     assert.ok(swOn.thumb.left >= swOn.track.left, `[${mode}] switch on thumb left inside track`);
@@ -231,7 +253,17 @@ try {
 
     // Toggle back off
     await page.click("#s-marketing");
-    await page.waitForTimeout(250);
+    await page.waitForFunction(
+      (expectedBg) => {
+        const el = document.getElementById("s-marketing");
+        return (
+          getComputedStyle(el).backgroundColor === expectedBg &&
+          el.getAnimations({ subtree: true }).every((a) => a.playState !== "running")
+        );
+      },
+      inputColor,
+      { timeout: 3000 }
+    );
 
     // 6. Checkbox #n-mentions checked (::after opacity 1) and #n-reports unchecked (::after opacity 0)
     const checkboxes = await page.evaluate(() => ({
