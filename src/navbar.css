@@ -12,9 +12,10 @@
 
 .sc-navbar-inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 8px 16px;
   min-height: var(--sc-header-height);
 }
 
@@ -31,6 +32,7 @@
 
 .sc-navbar-nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 4px;
   list-style: none;
