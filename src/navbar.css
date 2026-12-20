@@ -1,0 +1,71 @@
+.sc-navbar {
+  width: 100%;
+  background-color: var(--sc-background);
+  border-bottom: 1px solid var(--sc-border);
+}
+
+.sc-navbar-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.sc-navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--sc-header-height);
+}
+
+.sc-navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--sc-foreground);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sc-navbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sc-navbar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--sc-radius-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--sc-muted-foreground);
+  text-decoration: none;
+  transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sc-navbar-link:hover,
+.sc-navbar-link[aria-current="page"] {
+  color: var(--sc-foreground);
+  background-color: var(--sc-accent);
+}
+
+.sc-navbar-link:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--sc-ring-width) color-mix(in oklab, var(--sc-ring) 50%, transparent);
+}
+
+.sc-navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}

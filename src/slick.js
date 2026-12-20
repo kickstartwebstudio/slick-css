@@ -169,6 +169,7 @@
     if (!root) return;
     closeAllDropdowns(root);
     closeAllListboxes(null);
+    closeAllPopovers(null);
     var toggle = root.querySelector("[data-sc-dropdown-toggle]");
     var menu = root.querySelector(".sc-dropdown-menu");
     positionFloatingMenu(root, toggle, menu, {
@@ -192,6 +193,54 @@
         root.setAttribute("data-state", "closed");
       }
       var toggle = root.querySelector("[data-sc-dropdown-toggle]");
+      if (toggle && !toggle.hasAttribute("aria-expanded")) {
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  /* ---- Popover ---- */
+
+  function closePopover(root, restoreFocus) {
+    if (!root) return;
+    root.setAttribute("data-state", "closed");
+    root.removeAttribute("data-side");
+    clearFloatingMenu(root.querySelector(".sc-popover-content"));
+    var toggle = root.querySelector("[data-sc-popover-toggle]");
+    if (toggle) {
+      toggle.setAttribute("aria-expanded", "false");
+      if (restoreFocus) toggle.focus();
+    }
+  }
+
+  function closeAllPopovers(except) {
+    document.querySelectorAll('[data-sc-popover][data-state="open"]').forEach(function (root) {
+      if (root !== except) closePopover(root, false);
+    });
+  }
+
+  function openPopover(root) {
+    if (!root) return;
+    closeAllPopovers(root);
+    closeAllDropdowns(null);
+    closeAllListboxes(null);
+    var toggle = root.querySelector("[data-sc-popover-toggle]");
+    var content = root.querySelector(".sc-popover-content");
+    positionFloatingMenu(root, toggle, content, {
+      preferTop: false,
+      alignEnd: false,
+      matchWidth: false,
+    });
+    root.setAttribute("data-state", "open");
+    if (toggle) toggle.setAttribute("aria-expanded", "true");
+  }
+
+  function initPopovers() {
+    document.querySelectorAll("[data-sc-popover]").forEach(function (root) {
+      if (!root.hasAttribute("data-state")) {
+        root.setAttribute("data-state", "closed");
+      }
+      var toggle = root.querySelector("[data-sc-popover-toggle]");
       if (toggle && !toggle.hasAttribute("aria-expanded")) {
         toggle.setAttribute("aria-expanded", "false");
       }
@@ -353,6 +402,7 @@
 
     closeAllListboxes(root);
     closeAllDropdowns(null);
+    closeAllPopovers(null);
 
     if (isCombobox(root) && parts.search) {
       parts.search.value = "";
@@ -700,6 +750,7 @@
     lastViewport.h = window.innerHeight;
     closeAllDropdowns(null);
     closeAllListboxes(null);
+    closeAllPopovers(null);
   });
 
   window.addEventListener(
@@ -708,17 +759,30 @@
       var target = e.target;
       document
         .querySelectorAll(
-          '[data-sc-dropdown][data-state="open"], [data-sc-select][data-state="open"], [data-sc-combobox][data-state="open"]'
+          '[data-sc-dropdown][data-state="open"], [data-sc-select][data-state="open"], [data-sc-combobox][data-state="open"], [data-sc-popover][data-state="open"]'
         )
         .forEach(function (root) {
-          var menu = root.querySelector(".sc-dropdown-menu, .sc-listbox-menu");
+          var menu = root.querySelector(".sc-dropdown-menu, .sc-listbox-menu, .sc-popover-content");
           if (menu && target && (target === menu || menu.contains(target))) return;
           if (root.hasAttribute("data-sc-dropdown")) {
             closeDropdown(root, false);
+          } else if (root.hasAttribute("data-sc-popover")) {
+            closePopover(root, false);
           } else {
             closeListbox(root, false);
           }
         });
+    },
+    true
+  );
+
+  document.addEventListener(
+    "cancel",
+    function (e) {
+      var d = e.target;
+      if (d && d.tagName === "DIALOG" && d.classList.contains("sc-dialog") && d.hasAttribute("data-sc-alert-dialog")) {
+        e.preventDefault();
+      }
     },
     true
   );
@@ -818,12 +882,29 @@
       }
     }
 
-    // 5. Click outside dropdowns / listboxes
+    // 4b. Popover toggle click
+    var popToggle = target.closest("[data-sc-popover-toggle]");
+    if (popToggle) {
+      var popRoot = popToggle.closest("[data-sc-popover]");
+      if (popRoot) {
+        if (popRoot.getAttribute("data-state") === "open") {
+          closePopover(popRoot, false);
+        } else {
+          openPopover(popRoot);
+        }
+        return;
+      }
+    }
+
+    // 5. Click outside dropdowns / listboxes / popovers
     if (!target.closest("[data-sc-dropdown]")) {
       closeAllDropdowns(null);
     }
     if (!target.closest("[data-sc-select], [data-sc-combobox]")) {
       closeAllListboxes(null);
+    }
+    if (!target.closest("[data-sc-popover]")) {
+      closeAllPopovers(null);
     }
 
     // 6. Declarative toast trigger
@@ -863,6 +944,7 @@
       target.tagName === "DIALOG" &&
       target.classList.contains("sc-dialog") &&
       target.open &&
+      !target.hasAttribute("data-sc-alert-dialog") &&
       press.dialog === target &&
       press.outside
     ) {
@@ -901,6 +983,16 @@
   document.addEventListener("mouseover", function (e) {
     var target = e.target;
     if (!target || target.nodeType !== 1) return;
+    var mbTrig = target.closest("[data-sc-menubar] .sc-menubar-trigger");
+    if (mbTrig) {
+      var bar = mbTrig.closest("[data-sc-menubar]");
+      var dd = mbTrig.closest("[data-sc-dropdown]");
+      if (bar && dd && dd.getAttribute("data-state") !== "open" && bar.querySelector('[data-sc-dropdown][data-state="open"]')) {
+        openDropdown(dd, null);
+        mbTrig.focus({ preventScroll: true });
+      }
+      return;
+    }
     var opt = target.closest('[role="option"]');
     if (!opt || isDisabled(opt)) return;
     var root = opt.closest(
@@ -1079,11 +1171,48 @@
       }
     }
 
+    // 4b. Menubar trigger ArrowLeft / ArrowRight
+    var mbTrigKey = target.closest("[data-sc-menubar] .sc-menubar-trigger");
+    if (mbTrigKey && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+      var mbBar = mbTrigKey.closest("[data-sc-menubar]");
+      var mbTrigs = Array.prototype.slice.call(mbBar.querySelectorAll(".sc-menubar-trigger"));
+      var mbIdx = mbTrigs.indexOf(mbTrigKey);
+      if (mbIdx !== -1 && mbTrigs.length > 1) {
+        e.preventDefault();
+        var nextTrig = mbTrigs[(mbIdx + (e.key === "ArrowRight" ? 1 : mbTrigs.length - 1)) % mbTrigs.length];
+        if (mbBar.querySelector('[data-sc-dropdown][data-state="open"]')) {
+          openDropdown(nextTrig.closest("[data-sc-dropdown]"), "first");
+        } else {
+          nextTrig.focus();
+        }
+        return;
+      }
+    }
+
+    // 4c. Popover Escape
+    var openPop = target.closest('[data-sc-popover][data-state="open"]');
+    if (openPop && e.key === "Escape") {
+      e.preventDefault();
+      closePopover(openPop, true);
+      return;
+    }
+
     // 5. Dropdown menu keyboard navigation
     var ddMenu = target.closest(".sc-dropdown-menu");
     if (ddMenu) {
       var menuRoot = ddMenu.closest("[data-sc-dropdown]");
       if (menuRoot && menuRoot.getAttribute("data-state") === "open") {
+        var parentBar = menuRoot.closest("[data-sc-menubar]");
+        if (parentBar && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+          var barDds = Array.prototype.slice.call(parentBar.querySelectorAll("[data-sc-dropdown]"));
+          var ddIdx = barDds.indexOf(menuRoot);
+          if (ddIdx !== -1 && barDds.length > 1) {
+            e.preventDefault();
+            var nextDd = barDds[(ddIdx + (e.key === "ArrowRight" ? 1 : barDds.length - 1)) % barDds.length];
+            openDropdown(nextDd, "first");
+            return;
+          }
+        }
         if (e.key === "Escape") {
           e.preventDefault();
           closeDropdown(menuRoot, true);
@@ -1144,6 +1273,7 @@
   function init() {
     initTabs();
     initDropdowns();
+    initPopovers();
     initListboxes();
     initSidebars();
   }

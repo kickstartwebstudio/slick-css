@@ -1,0 +1,121 @@
+.sc-separator {
+  display: block;
+  border: 0;
+  height: 1px;
+  width: 100%;
+  background-color: var(--sc-border);
+  margin: 0;
+}
+
+.sc-separator-vertical {
+  display: inline-block;
+  width: 1px;
+  height: 100%;
+  min-height: 1em;
+  background-color: var(--sc-border);
+  align-self: stretch;
+}
+
+.sc-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  padding: 40px 24px;
+  border: 1px dashed var(--sc-border);
+  border-radius: var(--sc-radius-lg);
+}
+
+.sc-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--sc-radius-lg);
+  background-color: var(--sc-muted);
+  color: var(--sc-secondary-foreground);
+}
+
+.sc-empty-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--sc-foreground);
+  margin: 0;
+}
+
+.sc-empty-description {
+  font-size: 0.875rem;
+  color: var(--sc-muted-foreground);
+  max-width: 42ch;
+  margin: 0;
+}
+
+.sc-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.sc-progress {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background-color: var(--sc-secondary);
+}
+
+.sc-progress-bar {
+  height: 100%;
+  background-color: var(--sc-primary);
+  border-radius: 9999px;
+  transition: width 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sc-skeleton {
+  display: block;
+  border-radius: var(--sc-radius-md);
+  background-color: var(--sc-muted);
+  animation: sc-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes sc-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.sc-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--sc-border);
+  border-top-color: currentColor;
+  border-radius: 9999px;
+  animation: sc-spin 0.7s linear infinite;
+}
+
+.sc-spinner-small {
+  width: 14px;
+  height: 14px;
+}
+
+.sc-spinner-large {
+  width: 32px;
+  height: 32px;
+  border-width: 3px;
+}
+
+@keyframes sc-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-skeleton { animation: none; }
+  .sc-spinner { animation-duration: 2s; }
+}

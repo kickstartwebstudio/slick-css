@@ -27,7 +27,7 @@
   "scripts": {
     "build": "node build.mjs",
     "release:check": "npm run build && git diff --exit-code dist",
-    "test": "npm run build && node test/verify.mjs && node test/forms.mjs && node test/shell.mjs && node test/data.mjs && node test/fixes.mjs && node test/theme.mjs && node test/layout-v2.mjs"
+    "test": "npm run build && node test/verify.mjs && node test/forms.mjs && node test/shell.mjs && node test/data.mjs && node test/fixes.mjs && node test/theme.mjs && node test/layout-v2.mjs && node test/nav-overlays.mjs"
   },
   "devDependencies": {
     "chart.js": "^4.6.3",

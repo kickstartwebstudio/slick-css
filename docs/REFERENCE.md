@@ -485,6 +485,20 @@ Wrappers: `.sc-chart` (300px), `.sc-chart-small` (200px), `.sc-chart-large` (400
 
 ---
 
+### Navigation, Overlays & Dashboard Primitives
+
+- **Navbar:** `.sc-navbar`, `.sc-navbar-sticky`, `.sc-navbar-inner`, `.sc-navbar-brand`, `.sc-navbar-nav`, `.sc-navbar-link`, `.sc-navbar-actions`.
+- **Menubar (`data-sc-menubar`):** `.sc-menubar` + `.sc-menubar-trigger` composing `.sc-dropdown` (`slick.js` handles hover-switch while open and `ArrowLeft`/`ArrowRight` menu switching).
+- **Breadcrumb:** `.sc-breadcrumb`, `.sc-breadcrumb-list`, `.sc-breadcrumb-item`, `.sc-breadcrumb-separator`, `.sc-breadcrumb-current`.
+- **Alert:** `.sc-alert`, `.sc-alert-destructive`, `.sc-alert-title`, `.sc-alert-description`.
+- **Alert Dialog (`data-sc-alert-dialog`):** Add `data-sc-alert-dialog` and `role="alertdialog"` to `dialog.sc-dialog` to require an explicit button click (ignores backdrop click and `Escape`).
+- **Sheet:** `.sc-sheet`, `.sc-sheet-right` (default), `.sc-sheet-left`, `.sc-sheet-bottom` on `dialog.sc-dialog`.
+- **Popover (`data-sc-popover`, `data-sc-popover-toggle`):** `.sc-popover` + `.sc-popover-content`.
+- **Tooltip (`data-sc-tooltip`):** Pure CSS attribute tooltip + `.sc-tooltip-bottom`, `.sc-tooltip-left`, `.sc-tooltip-right`.
+- **Accordion:** `.sc-accordion`, `.sc-accordion-item` (`<details>`), `.sc-accordion-trigger` (`<summary>`), `.sc-accordion-content`.
+- **Avatar:** `.sc-avatar`, `.sc-avatar-small`, `.sc-avatar-large`, `.sc-avatar-fallback`.
+- **Feedback & Dividers:** `.sc-separator`, `.sc-separator-vertical`, `.sc-empty`, `.sc-empty-icon`, `.sc-empty-title`, `.sc-empty-description`, `.sc-empty-actions`, `.sc-progress`, `.sc-progress-bar`, `.sc-skeleton`, `.sc-spinner`, `.sc-spinner-small`, `.sc-spinner-large`.
+
 ## 5. JavaScript API (`window.SlickCSS`)
 
 | Call | Script | Description |
@@ -505,7 +519,7 @@ The following classes **do not exist** in `dist/slick.css` today. Never write th
 
 - Layout & spacing: `sc-padding-*`, `sc-position-*`, `sc-grid-divider`
 - Typography & links: `sc-text-large`, `sc-text-lead`, `sc-heading-*`, `sc-link-*`, `sc-list`, `sc-divider`, `sc-code`
-- Components (planned): `sc-navbar`, `sc-alert`, `sc-accordion`, `sc-avatar` (only `.sc-sidebar-avatar` exists), `sc-breadcrumb`, `sc-calendar`, `sc-date-picker`, `sc-tooltip`, `sc-popover`, `sc-progress`, `sc-skeleton`, `sc-spinner`, `sc-separator`, `sc-sheet`, `sc-drawer`, `sc-slider`, `sc-toggle`, `sc-empty`, `sc-kbd`
+- Components (planned): `sc-calendar`, `sc-date-picker`, `sc-drawer`, `sc-slider`, `sc-toggle`, `sc-kbd`
 
 If a page needs a layout wrapper or pattern not listed above (such as a marketing page max-width container or footer), style it with a clearly prefixed local class (e.g. `.page-*` or `.demo-*`) using `--sc-*` tokens — **never** with a fake `sc-*` name.
 

@@ -1,0 +1,59 @@
+.sc-accordion {
+  width: 100%;
+}
+
+.sc-accordion-item {
+  border-bottom: 1px solid var(--sc-border);
+}
+
+.sc-accordion-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--sc-foreground);
+  cursor: pointer;
+  list-style: none;
+  outline: none;
+}
+
+.sc-accordion-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.sc-accordion-trigger::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  margin-right: 4px;
+  border-right: 1.5px solid var(--sc-muted-foreground);
+  border-bottom: 1.5px solid var(--sc-muted-foreground);
+  transform: rotate(45deg);
+  transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sc-accordion-item[open] > .sc-accordion-trigger::after {
+  transform: rotate(-135deg);
+}
+
+.sc-accordion-trigger:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.sc-accordion-trigger:focus-visible {
+  box-shadow: 0 0 0 var(--sc-ring-width) color-mix(in oklab, var(--sc-ring) 50%, transparent);
+  border-radius: var(--sc-radius-sm);
+}
+
+.sc-accordion-content {
+  padding: 0 0 14px;
+  font-size: 0.875rem;
+  color: var(--sc-muted-foreground);
+  line-height: 1.6;
+}
