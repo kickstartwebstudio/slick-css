@@ -44,7 +44,8 @@
 .sc-badge-info { color: var(--sc-info); }
 .sc-badge-success { color: var(--sc-success); }
 .sc-badge-warning { color: var(--sc-warning); }
-.sc-badge-destructive { color: var(--sc-destructive); }
+.sc-badge-destructive { color: color-mix(in oklab, var(--sc-destructive) 85%, black); }
+.sc-dark .sc-badge-destructive { color: var(--sc-destructive); }
 
 .sc-badge-info,
 .sc-badge-success,
