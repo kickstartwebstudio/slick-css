@@ -86,16 +86,23 @@ try {
     ["#sh-bottom-open", "sh-bottom", "bottom"],
   ]) {
     await page.click(btnId);
-    await page.waitForTimeout(240);
+    await page.waitForFunction(
+      (id) => {
+        const el = document.getElementById(id);
+        return el.open && getComputedStyle(el).transform === "none";
+      },
+      dlgId,
+      { timeout: 1500 }
+    );
     const info = await page.evaluate((id) => {
       const el = document.getElementById(id);
       const r = el.getBoundingClientRect();
       return { open: el.open, r, iw: window.innerWidth, ih: window.innerHeight };
     }, dlgId);
     assert.equal(info.open, true, `${dlgId} opens`);
-    if (edge === "right") assert.ok(Math.abs(info.r.right - info.iw) <= 1, `${dlgId} docks right`);
-    if (edge === "left") assert.ok(Math.abs(info.r.left) <= 1, `${dlgId} docks left`);
-    if (edge === "bottom") assert.ok(Math.abs(info.r.bottom - info.ih) <= 1, `${dlgId} docks bottom`);
+    if (edge === "right") assert.ok(Math.abs(info.r.right - info.iw) <= 1, `${dlgId} docks right (right=${info.r.right}, iw=${info.iw})`);
+    if (edge === "left") assert.ok(Math.abs(info.r.left) <= 1, `${dlgId} docks left (left=${info.r.left})`);
+    if (edge === "bottom") assert.ok(Math.abs(info.r.bottom - info.ih) <= 1, `${dlgId} docks bottom (bottom=${info.r.bottom}, ih=${info.ih})`);
     await page.keyboard.press("Escape");
     await page.waitForTimeout(240);
     assert.equal(await page.evaluate((id) => document.getElementById(id).open, dlgId), false, `${dlgId} closes on Escape`);
