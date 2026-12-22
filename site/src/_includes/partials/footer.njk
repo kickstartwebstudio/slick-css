@@ -1,0 +1,10 @@
+<footer class="doc-footer">
+  <div class="doc-footer-links">
+    <a class="sc-link" href="{{ 'docs/introduction.html' | rel }}">Docs</a>
+    <a class="sc-link" href="{{ slick.githubUrl }}">GitHub</a>
+    <a class="sc-link" href="{{ slick.npmUrl }}">npm</a>
+    <a class="sc-link" href="{{ slick.licenseUrl }}">MIT License</a>
+    <a class="sc-link" href="{{ slick.noticesUrl }}">Third-party notices</a>
+  </div>
+  <p class="sc-text-muted sc-text-small sc-margin-remove">{% if slick.isCI %}Kickstart Web Studio &middot; v{{ slick.version }}{% else %}Kickstart Web Studio &middot; Built against slick-css@{{ slick.sha }}{% endif %}</p>
+</footer>

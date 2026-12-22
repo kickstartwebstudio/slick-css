@@ -27,6 +27,9 @@
   "scripts": {
     "build": "node build.mjs",
     "release:check": "npm run build && git diff --exit-code dist",
+    "site:build": "npm --prefix site run site:build",
+    "site:dev": "npm --prefix site run site:dev",
+    "test:site": "npm --prefix site test",
     "test": "npm run build && node test/verify.mjs && node test/forms.mjs && node test/shell.mjs && node test/data.mjs && node test/fixes.mjs && node test/theme.mjs && node test/layout-v2.mjs && node test/nav-overlays.mjs"
   },
   "devDependencies": {

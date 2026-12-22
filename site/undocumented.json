@@ -1,0 +1,5 @@
+{
+  "sc-listbox-proxy": "Internal runtime validation input injected by slick.js",
+  "sc-scroll-locked": "Internal runtime body/html scroll-lock state toggled by slick.js",
+  "sc-toast-leaving": "Internal runtime exit-transition state toggled by slick.js"
+}

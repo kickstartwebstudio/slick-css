@@ -2,3 +2,5 @@
 node_modules/
 test/screenshots/
 trial/
+site/_site/
+site/node_modules/

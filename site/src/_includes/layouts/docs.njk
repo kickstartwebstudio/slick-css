@@ -1,0 +1,127 @@
+---
+layout: layouts/base.njk
+---
+<div class="sc-app">
+  {% include "partials/sidebar.njk" %}
+  <div class="sc-sidebar-overlay" data-sc-sidebar-toggle></div>
+  <div class="sc-app-main">
+    <header class="sc-app-header">
+      <button class="sc-button sc-button-ghost sc-button-icon" type="button" data-sc-sidebar-toggle aria-controls="sidebar" aria-expanded="true" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <span class="sc-app-title">{{ title }}</span>
+      <div class="sc-app-header-actions">
+        <a class="sc-button sc-button-ghost sc-button-small" href="{{ slick.githubUrl }}">GitHub</a>
+        <button class="sc-button sc-button-outline sc-button-small" type="button" data-doc-theme-toggle aria-pressed="false">Dark</button>
+      </div>
+    </header>
+    <main class="sc-app-content">
+      <article class="doc-prose">
+        <h1>{{ title }}</h1>
+        <p class="doc-lead">{{ summary }}</p>
+        {% if requires %}
+        <div class="sc-flex sc-flex-wrap sc-flex-middle sc-gap-small sc-margin" aria-label="Required files">
+          <span class="sc-text-small sc-text-muted">Requires:</span>
+          {% for req in requires %}
+            {% if req == "css" %}<span class="sc-badge sc-badge-secondary">slick.min.css</span>{% endif %}
+            {% if req == "js" %}<span class="sc-badge sc-badge-secondary">slick.min.js</span>{% endif %}
+            {% if req == "table" %}<span class="sc-badge sc-badge-secondary">slick-table.min.js</span>{% endif %}
+            {% if req == "chart" %}<span class="sc-badge sc-badge-secondary">slick-chart.min.js</span>{% endif %}
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        {{ content | safe }}
+
+        {% if classes %}
+        <h2 id="class-reference">Class reference</h2>
+        <div class="sc-table-wrap">
+          <table class="sc-table">
+            <thead>
+              <tr>
+                <th>Class</th>
+                <th>Applies to</th>
+                <th>Responsive</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for c in classes %}
+              <tr>
+                <td><code>.{{ c.name }}</code></td>
+                <td>{{ c.appliesTo }}</td>
+                <td>{% if c.responsive %}<code>@s / @m / @l / @xl</code>{% else %}&mdash;{% endif %}</td>
+                <td>{{ c.description }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% endif %}
+
+        {% if attributes %}
+        <h2 id="data-attributes">Data attributes reference</h2>
+        <div class="sc-table-wrap">
+          <table class="sc-table">
+            <thead>
+              <tr>
+                <th>Attribute</th>
+                <th>Element</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for a in attributes %}
+              <tr>
+                <td><code>{{ a.name }}</code></td>
+                <td>{{ a.element }}</td>
+                <td>{{ a.description }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% endif %}
+
+        {% if tokens %}
+        <h2 id="token-reference">Design tokens reference</h2>
+        <div class="sc-table-wrap">
+          <table class="sc-table">
+            <thead>
+              <tr>
+                <th>Token</th>
+                <th>Group</th>
+                <th>Light default</th>
+                <th>Dark default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for t in tokens %}
+              <tr>
+                <td><code>{{ t.name }}</code></td>
+                <td>{{ t.group }}</td>
+                <td><code>{{ t.lightDefault }}</code></td>
+                <td><code>{{ t.darkDefault }}</code></td>
+                <td>{{ t.description }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% endif %}
+
+        {% if related %}
+        <h2 id="related">Related</h2>
+        <ul>
+          {% for r in related %}
+          <li><a class="sc-link" href="{{ r.href | rel }}">{{ r.title }}</a> &mdash; {{ r.note }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+
+        {% include "partials/footer.njk" %}
+      </article>
+    </main>
+  </div>
+</div>

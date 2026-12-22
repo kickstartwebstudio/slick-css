@@ -1,0 +1,38 @@
+<aside class="sc-sidebar" id="sidebar" aria-label="Documentation">
+  <div class="sc-sidebar-header">
+    <a class="sc-sidebar-brand" href="{{ 'index.html' | rel }}">
+      <span class="sc-sidebar-logo" aria-hidden="true">S</span>
+      <span>Slick CSS</span>
+    </a>
+  </div>
+  <nav class="sc-sidebar-content" aria-label="Documentation navigation">
+    {% for section in nav %}
+    <div class="sc-sidebar-group">
+      <div class="sc-sidebar-group-label">{{ section.group }}</div>
+      <ul class="sc-sidebar-menu">
+        {% for item in section.items %}
+        <li>
+          <a class="sc-sidebar-item" href="{{ item.href | rel }}"{% if item.href | isCurrent %} aria-current="page"{% endif %}>{{ item.title }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+    {% if slick.hasThemeBuilder %}
+    <div class="sc-sidebar-group">
+      <div class="sc-sidebar-group-label">Tools</div>
+      <ul class="sc-sidebar-menu">
+        <li>
+          <a class="sc-sidebar-item" href="{{ 'theme-builder/index.html' | rel }}">Theme Builder</a>
+        </li>
+      </ul>
+    </div>
+    {% endif %}
+  </nav>
+  <div class="sc-sidebar-footer">
+    <div class="sc-flex sc-flex-between sc-flex-middle">
+      <span class="sc-badge sc-badge-secondary">v{{ slick.version }}</span>
+      <a class="sc-link sc-text-small" href="{{ slick.githubUrl }}">GitHub</a>
+    </div>
+  </div>
+</aside>

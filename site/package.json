@@ -1,0 +1,22 @@
+{
+  "name": "slick-css-docs",
+  "private": true,
+  "type": "module",
+  "description": "Documentation site and landing page for Slick CSS.",
+  "license": "MIT",
+  "scripts": {
+    "site:build": "eleventy",
+    "build": "npm run site:build",
+    "site:dev": "eleventy --serve",
+    "dev": "npm run site:dev",
+    "test": "node test/run-all.mjs"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0",
+    "chart.js": "^4.6.3",
+    "esbuild": "^0.25.0",
+    "gray-matter": "^4.0.3",
+    "playwright": "1.66.0",
+    "prismjs": "^1.29.0"
+  }
+}

@@ -14,7 +14,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm --prefix site ci
       - run: npx playwright install --with-deps chromium webkit
       - run: npm test
       - run: PLAYWRIGHT_BROWSER=webkit npm test
       - run: npm run release:check
+      - run: npm run test:site
+      - run: PLAYWRIGHT_BROWSER=webkit npm run test:site

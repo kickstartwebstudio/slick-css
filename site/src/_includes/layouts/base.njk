@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if pageTitle %}{{ pageTitle }}{% else %}{{ title }} — {{ slick.name }}{% endif %}</title>
+  <meta name="description" content="{{ summary or description }}">
+  <meta property="og:title" content="{% if pageTitle %}{{ pageTitle }}{% else %}{{ title }} — {{ slick.name }}{% endif %}">
+  <meta property="og:description" content="{{ summary or description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="{{ slick.siteUrl }}/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="{{ 'assets/dist/slick.min.css' | rel }}">
+  <link rel="stylesheet" href="{{ 'assets/site.css' | rel }}">
+  {% if includeThemes %}<style>{{ themes.combinedCss | safe }}</style>{% endif %}
+</head>
+<body>
+  {{ content | safe }}
+  <script src="{{ 'assets/dist/slick.min.js' | rel }}"></script>
+  {% if requires and ("table" in requires) %}
+  <script src="{{ 'assets/dist/slick-table.min.js' | rel }}"></script>
+  {% endif %}
+  <script src="{{ 'assets/site.js' | rel }}"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+---
+permalink: sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {%- for item in collections.all %}
+  {%- set urlPath = item.page.url or "" %}
+  {%- if urlPath == "/" or (urlPath.endsWith(".html") and urlPath != "/404.html" and not urlPath.startsWith("/previews/")) %}
+  <url>
+    <loc>{{ slick.siteUrl }}{% if urlPath == "/index.html" %}/{% else %}{{ urlPath }}{% endif %}</loc>
+  </url>
+  {%- endif %}
+  {%- endfor %}
+</urlset>

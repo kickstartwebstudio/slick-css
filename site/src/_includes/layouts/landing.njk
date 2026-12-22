@@ -1,0 +1,10 @@
+---
+layout: layouts/base.njk
+---
+{% include "partials/header.njk" %}
+<main>
+  {{ content | safe }}
+</main>
+<div class="doc-wrap">
+  {% include "partials/footer.njk" %}
+</div>
