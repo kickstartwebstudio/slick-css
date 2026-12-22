@@ -428,13 +428,14 @@ try {
       statTitleSize: parseFloat(getComputedStyle(statTitle).fontSize),
       badgeSize: parseFloat(getComputedStyle(badge).fontSize),
       destBadgeBg: getComputedStyle(destBadge).backgroundColor,
+      destBadgeColor: getComputedStyle(destBadge).color,
     };
   });
   assert.equal(cardBadge.cardRadius, cardBadge.expectedRadius, "Card border-radius equals --sc-radius-xl");
   approxEqual(cardBadge.cardPaddingTop, 24, 0.5, "Card padding-top 24px");
   approxEqual(cardBadge.statTitleSize, 24, 0.5, "Stat title font-size 24px");
   approxEqual(cardBadge.badgeSize, 12, 0.5, "Badge font-size 12px");
-  assert.equal(cardBadge.destBadgeBg, destructiveColor, "Destructive badge bg is --sc-destructive");
+  assert.equal(cardBadge.destBadgeColor, destructiveColor, "Destructive badge text is --sc-destructive");
   assert.notEqual(cardBadge.destBadgeBg, primaryColor, "Destructive badge bg differs from primary");
   console.log("PASS 9. Card and badge");
 

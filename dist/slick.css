@@ -17,6 +17,9 @@
   --sc-muted-foreground: oklch(0.556 0 0);
   --sc-accent: oklch(0.97 0 0);
   --sc-accent-foreground: oklch(0.205 0 0);
+  --sc-info: oklch(0.5 0.17 255);
+  --sc-success: oklch(0.48 0.14 163);
+  --sc-warning: oklch(0.5 0.17 48);
   --sc-destructive: oklch(0.577 0.245 27.325);
   --sc-border: oklch(0.922 0 0);
   --sc-input: oklch(0.922 0 0);
@@ -68,6 +71,9 @@
   --sc-muted-foreground: oklch(0.708 0 0);
   --sc-accent: oklch(0.371 0 0);
   --sc-accent-foreground: oklch(0.985 0 0);
+  --sc-info: oklch(0.74 0.15 255);
+  --sc-success: oklch(0.75 0.15 163);
+  --sc-warning: oklch(0.78 0.16 48);
   --sc-destructive: oklch(0.704 0.191 22.216);
   --sc-border: oklch(1 0 0 / 10%);
   --sc-input: oklch(1 0 0 / 15%);
@@ -987,8 +993,7 @@
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-a.sc-badge:hover,
-button.sc-badge:hover {
+:is(a, button).sc-badge:hover {
   background-color: color-mix(in oklab, var(--sc-primary) 90%, transparent);
 }
 
@@ -997,8 +1002,7 @@ button.sc-badge:hover {
   color: var(--sc-highlight-foreground);
 }
 
-a.sc-badge-highlight:hover,
-button.sc-badge-highlight:hover {
+:is(a, button).sc-badge-highlight:hover {
   background-color: color-mix(in oklab, var(--sc-highlight) 90%, transparent);
 }
 
@@ -1007,23 +1011,24 @@ button.sc-badge-highlight:hover {
   color: var(--sc-secondary-foreground);
 }
 
-a.sc-badge-secondary:hover,
-button.sc-badge-secondary:hover {
+:is(a, button).sc-badge-secondary:hover {
   background-color: color-mix(in oklab, var(--sc-secondary) 90%, transparent);
 }
 
+.sc-badge-info { color: var(--sc-info); }
+.sc-badge-success { color: var(--sc-success); }
+.sc-badge-warning { color: var(--sc-warning); }
+.sc-badge-destructive { color: var(--sc-destructive); }
+
+.sc-badge-info,
+.sc-badge-success,
+.sc-badge-warning,
 .sc-badge-destructive {
-  background-color: var(--sc-destructive);
-  color: white;
+  background-color: color-mix(in oklab, currentColor 14%, transparent);
 }
 
-.sc-dark .sc-badge-destructive {
-  background-color: color-mix(in oklab, var(--sc-destructive) 60%, transparent);
-}
-
-a.sc-badge-destructive:hover,
-button.sc-badge-destructive:hover {
-  background-color: color-mix(in oklab, var(--sc-destructive) 90%, transparent);
+:is(a, button):is(.sc-badge-info, .sc-badge-success, .sc-badge-warning, .sc-badge-destructive):hover {
+  background-color: color-mix(in oklab, currentColor 22%, transparent);
 }
 
 .sc-badge-outline {
@@ -1032,8 +1037,7 @@ button.sc-badge-destructive:hover {
   border-color: var(--sc-border);
 }
 
-a.sc-badge-outline:hover,
-button.sc-badge-outline:hover {
+:is(a, button).sc-badge-outline:hover {
   background-color: var(--sc-accent);
   color: var(--sc-accent-foreground);
 }

@@ -264,7 +264,7 @@ if (deriveMod) {
       }
 
       const bytes = Buffer.byteLength(res.css, "utf8");
-      const maxBytes = c.radius ? 2560 : 2500;
+      const maxBytes = c.radius ? 2760 : 2700;
       assert.ok(bytes < maxBytes, `Theme ${c.name} CSS size ${bytes} B >= ${maxBytes} B`);
 
       if (c.primary === "#dc2626" || c.highlight === "#ef4444") {
@@ -278,11 +278,11 @@ if (deriveMod) {
     assert.ok(sawRedWarning, "Expected at least one near-destructive warning");
   });
 
-  runSyncCheck("A3. Token-set parity with src/tokens.css (31 color tokens)", () => {
+  runSyncCheck("A3. Token-set parity with src/tokens.css (34 color tokens)", () => {
     const srcTokens = parseColorTokensFromCss(readFileSync(resolve("src/tokens.css"), "utf8"));
     const lightKeys = Object.keys(srcTokens.light).sort();
     const darkKeys = Object.keys(srcTokens.dark).sort();
-    assert.equal(lightKeys.length, 31, `Expected 31 light tokens in src/tokens.css, got ${lightKeys.length}`);
+    assert.equal(lightKeys.length, 34, `Expected 34 light tokens in src/tokens.css, got ${lightKeys.length}`);
     assert.deepEqual(lightKeys, darkKeys, "src/tokens.css light and dark color token sets differ");
 
     const derived = deriveTheme({ name: "parity", primary: "#12274d", highlight: "#f97316" });

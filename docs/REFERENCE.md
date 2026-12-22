@@ -66,7 +66,7 @@ document.documentElement.classList.toggle("sc-dark");
 | Group | Tokens |
 |---|---|
 | Surfaces | `--sc-background`, `--sc-foreground`, `--sc-card`, `--sc-card-foreground`, `--sc-popover`, `--sc-popover-foreground` |
-| Semantic | `--sc-primary`, `--sc-primary-foreground`, `--sc-highlight`, `--sc-highlight-foreground`, `--sc-highlight-text`, `--sc-secondary`, `--sc-secondary-foreground`, `--sc-muted`, `--sc-muted-foreground`, `--sc-accent`, `--sc-accent-foreground`, `--sc-destructive` |
+| Semantic | `--sc-primary`, `--sc-primary-foreground`, `--sc-highlight`, `--sc-highlight-foreground`, `--sc-highlight-text`, `--sc-secondary`, `--sc-secondary-foreground`, `--sc-muted`, `--sc-muted-foreground`, `--sc-accent`, `--sc-accent-foreground`, `--sc-info`, `--sc-success`, `--sc-warning`, `--sc-destructive` |
 | Borders & Focus | `--sc-border`, `--sc-input`, `--sc-ring`, `--sc-ring-width` (`3px`) |
 | Sidebar & Shell | `--sc-sidebar`, `--sc-sidebar-foreground`, `--sc-sidebar-accent`, `--sc-sidebar-accent-foreground`, `--sc-sidebar-border`, `--sc-sidebar-width` (`16rem`), `--sc-header-height` (`56px`) |
 | Charts | `--sc-chart-1`, `--sc-chart-2`, `--sc-chart-3`, `--sc-chart-4`, `--sc-chart-5` |
@@ -124,7 +124,7 @@ node scripts/theme.mjs --from ocean.css --tint 0.25 --out ocean.css
 <html data-sc-theme="ocean">
 ```
 
-**Selector contract:** A generated theme declares all 31 color tokens (plus optional `--sc-radius*` when `--radius` is passed) in both modes:
+**Selector contract:** A generated theme declares all 34 color tokens (plus optional `--sc-radius*` when `--radius` is passed) in both modes:
 
 - Light: `[data-sc-theme="ocean"]`
 - Dark: `.sc-dark[data-sc-theme="ocean"], .sc-dark [data-sc-theme="ocean"], [data-sc-theme="ocean"] .sc-dark:not([data-sc-theme])`
@@ -373,7 +373,7 @@ Preferred over `.sc-select` when you want a custom themed popover. Submits via `
 - **Card parts:** `.sc-card`, `.sc-card-header` (2-column grid: column 1 title/description, column 2 `.sc-card-action`), `.sc-card-title`, `.sc-card-description`, `.sc-card-action`, `.sc-card-content`, `.sc-card-footer`.
 - **Stat-card pattern:** Put `.sc-card-description` *before* `.sc-card-title` inside `.sc-card-header` — `.sc-card-title` automatically enlarges to `1.5rem`!
 - **Cards in a grid:** `.sc-card` directly inside an `.sc-grid > *` cell stretches to `height: 100%`.
-- **Badge variants:** `.sc-badge` (primary), `.sc-badge-highlight` (brand accent), `.sc-badge-secondary`, `.sc-badge-destructive`, `.sc-badge-outline`.
+- **Badge variants:** `.sc-badge` (primary), `.sc-badge-highlight` (brand accent), `.sc-badge-secondary` (neutral), `.sc-badge-outline`, and soft-tinted status badges: `.sc-badge-info` (blue), `.sc-badge-success` (green), `.sc-badge-warning` (orange), `.sc-badge-destructive` (red).
 
 ```html
 <div class="sc-card">
