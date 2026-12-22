@@ -43,19 +43,26 @@
 
 .sc-badge-info { color: var(--sc-info); }
 .sc-badge-success { color: var(--sc-success); }
-.sc-badge-warning { color: var(--sc-warning); }
+.sc-badge-warning {
+  background-color: color-mix(in oklab, var(--sc-warning) 20%, transparent);
+  color: color-mix(in oklab, var(--sc-warning) 65%, black);
+}
+.sc-dark .sc-badge-warning { color: var(--sc-warning); }
 .sc-badge-destructive { color: color-mix(in oklab, var(--sc-destructive) 85%, black); }
 .sc-dark .sc-badge-destructive { color: var(--sc-destructive); }
 
 .sc-badge-info,
 .sc-badge-success,
-.sc-badge-warning,
 .sc-badge-destructive {
   background-color: color-mix(in oklab, currentColor 14%, transparent);
 }
 
-:is(a, button):is(.sc-badge-info, .sc-badge-success, .sc-badge-warning, .sc-badge-destructive):hover {
+:is(a, button):is(.sc-badge-info, .sc-badge-success, .sc-badge-destructive):hover {
   background-color: color-mix(in oklab, currentColor 22%, transparent);
+}
+
+:is(a, button).sc-badge-warning:hover {
+  background-color: color-mix(in oklab, var(--sc-warning) 30%, transparent);
 }
 
 .sc-badge-outline {

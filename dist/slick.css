@@ -19,7 +19,7 @@
   --sc-accent-foreground: oklch(0.205 0 0);
   --sc-info: oklch(0.5 0.17 255);
   --sc-success: oklch(0.48 0.14 163);
-  --sc-warning: oklch(0.5 0.17 48);
+  --sc-warning: oklch(0.76 0.17 70);
   --sc-destructive: oklch(0.577 0.245 27.325);
   --sc-border: oklch(0.922 0 0);
   --sc-input: oklch(0.922 0 0);
@@ -73,7 +73,7 @@
   --sc-accent-foreground: oklch(0.985 0 0);
   --sc-info: oklch(0.74 0.15 255);
   --sc-success: oklch(0.75 0.15 163);
-  --sc-warning: oklch(0.78 0.16 48);
+  --sc-warning: oklch(0.82 0.16 75);
   --sc-destructive: oklch(0.704 0.191 22.216);
   --sc-border: oklch(1 0 0 / 10%);
   --sc-input: oklch(1 0 0 / 15%);
@@ -1017,19 +1017,26 @@
 
 .sc-badge-info { color: var(--sc-info); }
 .sc-badge-success { color: var(--sc-success); }
-.sc-badge-warning { color: var(--sc-warning); }
+.sc-badge-warning {
+  background-color: color-mix(in oklab, var(--sc-warning) 20%, transparent);
+  color: color-mix(in oklab, var(--sc-warning) 65%, black);
+}
+.sc-dark .sc-badge-warning { color: var(--sc-warning); }
 .sc-badge-destructive { color: color-mix(in oklab, var(--sc-destructive) 85%, black); }
 .sc-dark .sc-badge-destructive { color: var(--sc-destructive); }
 
 .sc-badge-info,
 .sc-badge-success,
-.sc-badge-warning,
 .sc-badge-destructive {
   background-color: color-mix(in oklab, currentColor 14%, transparent);
 }
 
-:is(a, button):is(.sc-badge-info, .sc-badge-success, .sc-badge-warning, .sc-badge-destructive):hover {
+:is(a, button):is(.sc-badge-info, .sc-badge-success, .sc-badge-destructive):hover {
   background-color: color-mix(in oklab, currentColor 22%, transparent);
+}
+
+:is(a, button).sc-badge-warning:hover {
+  background-color: color-mix(in oklab, var(--sc-warning) 30%, transparent);
 }
 
 .sc-badge-outline {
