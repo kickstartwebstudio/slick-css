@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-  padding: 24px 0;
+  padding-block: 24px;
   background-color: var(--sc-card);
   color: var(--sc-card-foreground);
   border: 1px solid var(--sc-border);
@@ -10,7 +10,7 @@
   box-shadow: var(--sc-shadow-sm);
 }
 
-.sc-grid > * > .sc-card {
+.sc-grid > * > .sc-card:only-child {
   height: 100%;
 }
 
@@ -19,7 +19,7 @@
   grid-template-columns: 1fr auto;
   gap: 6px;
   align-items: start;
-  padding: 0 24px;
+  padding-inline: 24px;
 }
 
 .sc-card-header > * {
@@ -51,12 +51,12 @@
 }
 
 .sc-card-content {
-  padding: 0 24px;
+  padding-inline: 24px;
   min-width: 0;
 }
 
 .sc-card-footer {
   display: flex;
   align-items: center;
-  padding: 0 24px;
+  padding-inline: 24px;
 }

@@ -5,6 +5,11 @@
   width: 100%;
 }
 
+.sc-field-group > .sc-margin,
+.sc-field-group > * + .sc-margin {
+  margin-block: 0;
+}
+
 .sc-field {
   display: flex;
   flex-direction: column;

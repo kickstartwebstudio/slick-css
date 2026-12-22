@@ -259,7 +259,7 @@ Works on `<button>` and `<a>`. `.sc-button` alone renders the primary look.
 
 ### Field System, Inputs, Textarea & Native Select
 
-- Containers: `.sc-field-group` (vertical stack, 28px gap), `.sc-field` (12px gap), `.sc-field-horizontal` (row), `.sc-field-between` (label+description on left, control on right).
+- Containers: `.sc-field-group` (vertical stack, 28px gap; resets `.sc-margin` on direct children so flex gap never double-spaces), `.sc-field` (12px gap), `.sc-field-horizontal` (row), `.sc-field-between` (label+description on left, control on right).
 - Grouping: `<fieldset class="sc-fieldset">` + `<legend class="sc-legend">`.
 - Text parts: `.sc-label`, `.sc-field-description`, `.sc-field-error`.
 - Controls: `.sc-input` (text, email, password, number, search, date, file), `.sc-textarea`, `.sc-select` (native OS `<select>`), `.sc-input-group` + `.sc-input-group-addon` + `.sc-input-group-input`.
@@ -372,7 +372,7 @@ Preferred over `.sc-select` when you want a custom themed popover. Submits via `
 
 - **Card parts:** `.sc-card`, `.sc-card-header` (2-column grid: column 1 title/description, column 2 `.sc-card-action`), `.sc-card-title`, `.sc-card-description`, `.sc-card-action`, `.sc-card-content`, `.sc-card-footer`.
 - **Stat-card pattern:** Put `.sc-card-description` *before* `.sc-card-title` inside `.sc-card-header` — `.sc-card-title` automatically enlarges to `1.5rem`!
-- **Cards in a grid:** `.sc-card` directly inside an `.sc-grid > *` cell stretches to `height: 100%`.
+- **Cards in a grid:** A sole `.sc-card` child (`:only-child`) inside an `.sc-grid > *` cell stretches to `height: 100%`; multiple stacked cards inside one column keep natural height without overflowing. `.sc-card` uses `padding-block: 24px` and `.sc-card-header`/`.sc-card-content`/`.sc-card-footer` use `padding-inline: 24px`, so `.sc-card.sc-card-content` can also be combined on a single element.
 - **Badge variants:** `.sc-badge` (primary), `.sc-badge-highlight` (brand accent), `.sc-badge-secondary` (neutral), `.sc-badge-outline`, and soft-tinted status badges: `.sc-badge-info` (blue), `.sc-badge-success` (green), `.sc-badge-warning` (orange), `.sc-badge-destructive` (red).
 
 ```html
