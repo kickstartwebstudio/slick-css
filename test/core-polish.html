@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slick CSS — Core Polish Tests</title>
+  <link rel="stylesheet" href="../dist/slick.min.css">
+</head>
+<body>
+  <main class="sc-container sc-section sc-section-small">
+    <!-- 1. Field grid tests -->
+    <div id="standalone-container" style="width: 600px; max-width: 100%;" class="sc-margin">
+      <div class="sc-field" id="standalone-field">
+        <label class="sc-label" for="sf-1">Standalone field</label>
+        <input class="sc-input" id="sf-1" type="text" placeholder="Full width of container">
+      </div>
+    </div>
+
+    <div class="sc-grid sc-grid-small sc-child-width-1-2@m sc-margin" id="field-grid">
+      <div class="sc-field" id="grid-field-1">
+        <label class="sc-label" for="gf-1">First name</label>
+        <input class="sc-input" id="gf-1" type="text" placeholder="Jordan">
+      </div>
+      <div class="sc-field" id="grid-field-2">
+        <label class="sc-label" for="gf-2">Last name</label>
+        <input class="sc-input" id="gf-2" type="text" placeholder="Lee">
+      </div>
+    </div>
+
+    <div class="sc-grid sc-grid-small sc-child-width-1-2@m sc-margin" id="field-group-grid">
+      <div class="sc-field-group" id="grid-group-1">
+        <div class="sc-field">
+          <label class="sc-label" for="gg-1">Street</label>
+          <input class="sc-input" id="gg-1" type="text" placeholder="120 Harbor Way">
+        </div>
+      </div>
+      <div class="sc-field-group" id="grid-group-2">
+        <div class="sc-field">
+          <label class="sc-label" for="gg-2">City</label>
+          <input class="sc-input" id="gg-2" type="text" placeholder="Portland">
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Table alignment tests -->
+    <div class="sc-table-wrap sc-margin">
+      <table class="sc-table" id="table-default">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Alpha</td>
+            <td>Line one of description<br>Line two of description<br>Line three of description</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sc-table-wrap sc-margin">
+      <table class="sc-table sc-table-top" id="table-top">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Beta</td>
+            <td>Line one of description<br>Line two of description<br>Line three of description</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 3. Description list tests -->
+    <dl id="bare-dl" class="sc-margin">
+      <dt>Bare term</dt>
+      <dd>Bare description keeps default browser indentation.</dd>
+    </dl>
+
+    <div class="sc-margin">
+      <dl class="sc-description-list" id="dl-basic">
+        <dt>Environment</dt>
+        <dd>Production</dd>
+        <dt>Region</dt>
+        <dd>us-west-2</dd>
+        <dt>Runtime</dt>
+        <dd>Static HTML</dd>
+      </dl>
+    </div>
+
+    <div class="sc-margin">
+      <dl class="sc-description-list sc-description-list-divider" id="dl-divider">
+        <dt>Owner</dt>
+        <dd>Harbor Studio</dd>
+        <dt>Plan</dt>
+        <dd>Standard</dd>
+        <dt>Status</dt>
+        <dd>Active</dd>
+      </dl>
+    </div>
+
+    <div class="sc-margin">
+      <dl class="sc-description-list sc-grid sc-grid-small sc-child-width-1-2@m" id="dl-grid">
+        <div>
+          <dt>Created</dt>
+          <dd>2026-01-15</dd>
+        </div>
+        <div>
+          <dt>Updated</dt>
+          <dd>2026-12-24</dd>
+        </div>
+      </dl>
+    </div>
+  </main>
+</body>
+</html>

@@ -50,6 +50,7 @@ export default function () {
         { title: "Avatar", href: "docs/components/avatar.html" },
         { title: "Feedback & Dividers", href: "docs/components/feedback.html" },
         { title: "Table", href: "docs/components/table.html" },
+        { title: "Description list", href: "docs/components/description-list.html" },
         { title: "Pagination", href: "docs/components/pagination.html" },
         { title: "Tabs", href: "docs/components/tabs.html" },
         { title: "Dropdown menu", href: "docs/components/dropdown.html" },

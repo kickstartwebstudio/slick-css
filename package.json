@@ -30,7 +30,7 @@
     "site:build": "npm --prefix site run site:build",
     "site:dev": "npm --prefix site run site:dev",
     "test:site": "npm --prefix site test",
-    "test": "npm run build && node test/verify.mjs && node test/forms.mjs && node test/shell.mjs && node test/data.mjs && node test/fixes.mjs && node test/theme.mjs && node test/layout-v2.mjs && node test/nav-overlays.mjs"
+    "test": "npm run build && node test/verify.mjs && node test/forms.mjs && node test/shell.mjs && node test/data.mjs && node test/fixes.mjs && node test/theme.mjs && node test/layout-v2.mjs && node test/nav-overlays.mjs && node test/core-polish.mjs"
   },
   "devDependencies": {
     "chart.js": "^4.6.3",

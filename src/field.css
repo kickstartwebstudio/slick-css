@@ -1,8 +1,11 @@
+:where(.sc-field, .sc-field-group) {
+  width: 100%;
+}
+
 .sc-field-group {
   display: flex;
   flex-direction: column;
   gap: 28px;
-  width: 100%;
 }
 
 .sc-field-group > .sc-margin,
@@ -14,7 +17,6 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  width: 100%;
 }
 
 .sc-field-horizontal {

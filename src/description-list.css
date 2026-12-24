@@ -1,0 +1,25 @@
+.sc-description-list {
+  margin: 0;
+}
+
+.sc-description-list dt {
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sc-muted-foreground);
+}
+
+.sc-description-list dd {
+  margin: 0;
+}
+
+.sc-description-list > dd + dt {
+  margin-top: 16px;
+}
+
+.sc-description-list-divider > dd + dt {
+  padding-top: 16px;
+  border-top: 1px solid var(--sc-border);
+}

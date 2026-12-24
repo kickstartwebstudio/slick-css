@@ -35,6 +35,7 @@ async function runBuild() {
     "src/card.css",
     "src/badge.css",
     "src/table.css",
+    "src/description-list.css",
     "src/tabs.css",
     "src/dropdown.css",
     "src/menubar.css",

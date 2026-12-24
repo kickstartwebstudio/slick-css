@@ -28,6 +28,11 @@
   vertical-align: middle;
 }
 
+.sc-table-top th,
+.sc-table-top td {
+  vertical-align: top;
+}
+
 .sc-table thead tr,
 .sc-table tbody tr {
   border-bottom: 1px solid var(--sc-border);

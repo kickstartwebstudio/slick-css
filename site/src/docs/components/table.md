@@ -11,6 +11,9 @@ classes:
   - name: sc-table
     appliesTo: "<table>"
     description: "Clean border-bottom row table with hover highlights, tfoot styling, and aria-selected row support."
+  - name: sc-table-top
+    appliesTo: "<table>"
+    description: "Top-aligns th and td cells for multi-line rows (default is vertical-align: middle)."
   - name: sc-table-caption
     appliesTo: "<caption>"
     description: "Bottom-aligned muted table caption."
@@ -70,6 +73,27 @@ Wrap `<table class="sc-table">` in `<div class="sc-table-wrap">` so wide tables 
 ```
 
 ## Variants and modifiers
+
+Add `.sc-table-top` to `<table class="sc-table sc-table-top">` when rows contain multi-line descriptions so cells align cleanly to the top edge instead of vertically centering.
+
+```html live label="Top-aligned table for multi-line rows"
+<div class="sc-table-wrap">
+  <table class="sc-table sc-table-top">
+    <thead>
+      <tr>
+        <th>Release</th>
+        <th>Summary</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="sc-text-bold">v0.5.0</td>
+        <td>Initial neutral component set.<br>Responsive flexbox grid and dark mode tokens.<br>Plain HTML with zero build step.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+```
 
 Combine `.sc-text-right` on numeric `<th>` and `<td>` cells, and `.sc-text-bold` on primary identifier columns. For client-side sorting, filtering, and pagination, see [Data table]({{ 'docs/components/datatable.html' | rel }}).
 

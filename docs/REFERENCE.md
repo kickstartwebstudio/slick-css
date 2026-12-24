@@ -259,7 +259,7 @@ Works on `<button>` and `<a>`. `.sc-button` alone renders the primary look.
 
 ### Field System, Inputs, Textarea & Native Select
 
-- Containers: `.sc-field-group` (vertical stack, 28px gap; resets `.sc-margin` on direct children so flex gap never double-spaces), `.sc-field` (12px gap), `.sc-field-horizontal` (row), `.sc-field-between` (label+description on left, control on right).
+- Containers: `.sc-field-group` (vertical stack, 28px gap; resets `.sc-margin` on direct children so flex gap never double-spaces), `.sc-field` (12px gap), `.sc-field-horizontal` (row), `.sc-field-between` (label+description on left, control on right). Both `.sc-field` and `.sc-field-group` use zero-specificity `:where()` for their default `width: 100%`, so they can be placed directly inside `.sc-grid.sc-child-width-*` rows without extra wrapper `<div>`s.
 - Grouping: `<fieldset class="sc-fieldset">` + `<legend class="sc-legend">`.
 - Text parts: `.sc-label`, `.sc-field-description`, `.sc-field-error`.
 - Controls: `.sc-input` (text, email, password, number, search, date, file), `.sc-textarea`, `.sc-select` (native OS `<select>`), `.sc-input-group` + `.sc-input-group-addon` + `.sc-input-group-input`.
@@ -390,7 +390,7 @@ Preferred over `.sc-select` when you want a custom themed popover. Submits via `
 
 ### Table, Pagination & Data Table
 
-- **Plain Table (CSS only):** Wrap `<table class="sc-table">` in `<div class="sc-table-wrap">`. Optional `<caption class="sc-table-caption">`. Highlight selected rows with `<tr aria-selected="true">`.
+- **Plain Table (CSS only):** Wrap `<table class="sc-table">` in `<div class="sc-table-wrap">`. Add `.sc-table-top` (`<table>` modifier) to top-align `th` and `td` cells for multi-line rows (default is `vertical-align: middle`). Optional `<caption class="sc-table-caption">`. Highlight selected rows with `<tr aria-selected="true">`.
 - **Pagination (CSS only):** `<nav class="sc-pagination"><ul class="sc-pagination-list"><li><a class="sc-pagination-link" aria-current="page">1</a></li>…</ul></nav>`.
 - **Data Table (`slick-table.js`):** Wrap in `<div class="sc-datatable" data-sc-table data-sc-page-size="10">`:
   - Filter input: `<input class="sc-input" type="search" data-sc-table-filter>`
@@ -399,6 +399,19 @@ Preferred over `.sc-select` when you want a custom themed popover. Submits via `
   - Empty row: `<tr class="sc-datatable-empty" hidden><td colspan="N" class="sc-text-center sc-text-muted">No results.</td></tr>`
   - Footer: `.sc-datatable-footer` with `<span data-sc-table-count>` and `<nav class="sc-pagination" data-sc-table-pages></nav>`
   - After adding/removing rows via JS: call `SlickCSS.table("#my-table").refresh()`.
+
+### Description list
+
+Opt-in metadata list styling for `<dl>` (bare `<dl>` and `<dd>` keep browser defaults). Use `.sc-description-list` for uppercase muted `<dt>` labels and flush-left `<dd>` values; add `.sc-description-list-divider` to separate flat rows with a hairline border.
+
+```html
+<dl class="sc-description-list sc-description-list-divider">
+  <dt>Environment</dt>
+  <dd>Production</dd>
+  <dt>Region</dt>
+  <dd>us-west-2</dd>
+</dl>
+```
 
 ### Tabs (requires `slick.js`)
 
