@@ -253,6 +253,8 @@ related:
 
 Core Slick CSS ships with an achromatic neutral palette. Every component reads exclusively from `--sc-*` custom properties, so you can apply brand colors, tint neutrals, and change border radius without editing `dist/slick.min.css`.
 
+> Want to preview and export a theme interactively in your browser? Open the [Theme builder]({{ 'theme-builder/index.html' | rel }}) — it runs completely offline using `scripts/theme-derive.mjs`.
+
 ## Highlight token and brand accents
 
 Three dedicated tokens separate primary neutral/brand chrome from an accent color:

@@ -5,6 +5,7 @@ import { runStaticChecks } from "./static-checks.mjs";
 import { runDynamicChecks } from "./dynamic-checks.mjs";
 import { runLaunchScan } from "./launch-scan.mjs";
 import { runBrowserChecks } from "./browser-checks.mjs";
+import { runThemeBuilderChecks } from "./theme-builder.mjs";
 
 const skipBuild = process.argv.includes("--no-build");
 const browserName = process.env.PLAYWRIGHT_BROWSER === "webkit" ? "webkit" : "chromium";
@@ -52,6 +53,12 @@ try {
   allResults.push(...(await runBrowserChecks()));
 } catch (err) {
   allResults.push({ id: "browser", name: "Browser checks", pass: false, details: "", errors: [err.message] });
+}
+
+try {
+  allResults.push(...(await runThemeBuilderChecks()));
+} catch (err) {
+  allResults.push({ id: 13, name: "Theme builder", pass: false, details: "", errors: [err.message] });
 }
 
 allResults.sort((a, b) => Number(a.id) - Number(b.id));

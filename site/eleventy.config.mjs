@@ -147,7 +147,11 @@ export default function (eleventyConfig) {
       fs.copyFileSync(chartUmd, path.join(vendorOut, "chart.umd.js"));
     }
 
-    // 5. Conditional pass-through copy for Theme Builder
+    // 5. Conditional pass-through copy for Theme Builder + theme-derive.mjs
+    const deriveSrc = path.join(slickDir, "scripts/theme-derive.mjs");
+    if (fs.existsSync(deriveSrc)) {
+      fs.copyFileSync(deriveSrc, path.join(assetsOut, "theme-derive.mjs"));
+    }
     const tbSrc = path.join(slickDir, "site/theme-builder");
     if (fs.existsSync(tbSrc)) {
       fs.cpSync(tbSrc, path.join(outDir, "theme-builder"), { recursive: true });
