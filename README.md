@@ -2,7 +2,7 @@
 
 A lightweight, zero-build CSS framework with a flexible flexbox grid and clean neutral components, in plain HTML.
 
-**Version:** 0.5.0 · Zero build step · Plain HTML · MIT License
+**Version:** 0.5.1 · Zero build step · Plain HTML · MIT License
 
 ## Ground rules
 
@@ -19,21 +19,21 @@ A lightweight, zero-build CSS framework with a flexible flexbox grid and clean n
 
 **Pinned release (recommended for production):**
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/kickstartwebstudio/slick-css@0.5.0/dist/slick.min.css">
-<script src="https://cdn.jsdelivr.net/gh/kickstartwebstudio/slick-css@0.5.0/dist/slick.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/kickstartwebstudio/slick-css@0.5.1/dist/slick.min.css">
+<script src="https://cdn.jsdelivr.net/gh/kickstartwebstudio/slick-css@0.5.1/dist/slick.min.js"></script>
 ```
 
 **Optional add-ons** (load after `slick.min.js`):
 ```html
 <!-- Data Table -->
-<script src="https://cdn.jsdelivr.net/gh/kickstartwebstudio/slick-css@0.5.0/dist/slick-table.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/kickstartwebstudio/slick-css@0.5.1/dist/slick-table.min.js"></script>
 
 <!-- Charts (load Chart.js 4 first; never bundled) -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/kickstartwebstudio/slick-css@0.5.0/dist/slick-chart.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/kickstartwebstudio/slick-css@0.5.1/dist/slick-chart.min.js"></script>
 ```
 
-**For experiments only:** omit `@0.5.0` for the latest release, or use `@main` (cached up to 12 hours on jsDelivr). Always pin an exact version in production.
+**For experiments only:** omit `@0.5.1` for the latest release, or use `@main` (cached up to 12 hours on jsDelivr). Always pin an exact version in production.
 
 **npm:**
 ```bash

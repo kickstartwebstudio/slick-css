@@ -4,6 +4,15 @@ All notable changes to Slick CSS are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Before `1.0.0`, minor releases may introduce breaking changes; patch releases never do.
 
+## [0.5.1] - 2026-12-24
+
+### Added
+- **Table alignment modifier:** `.sc-table-top` top-aligns `th` and `td` cells for multi-line rows while keeping `vertical-align: middle` as the default.
+- **Description list:** opt-in `.sc-description-list` and `.sc-description-list-divider` styling for `<dl>` metadata lists (uppercase muted `<dt>` labels, flush-left `<dd>` values, optional hairline row dividers, and `.sc-grid` compatibility; bare `<dl>`/`<dd>` defaults remain untouched).
+
+### Fixed
+- **Field grid width specificity:** moved `width: 100%` on `.sc-field` and `.sc-field-group` into zero-specificity `:where(.sc-field, .sc-field-group)` so direct children of `.sc-grid.sc-child-width-*` take grid column widths without extra wrapper `<div>` elements.
+
 ## [0.5.0] - 2026-12-19
 
 First public release of Slick CSS.

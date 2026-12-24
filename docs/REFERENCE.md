@@ -1,6 +1,6 @@
 # Slick CSS — Reference Documentation
 
-> **Applies to:** Slick CSS v0.5.0 — `dist/slick.css`, `dist/slick.js`, `dist/slick-table.js`, `dist/slick-chart.js`.
+> **Applies to:** Slick CSS v0.5.1 — `dist/slick.css`, `dist/slick.js`, `dist/slick-table.js`, `dist/slick-chart.js`.
 
 Slick CSS is a lightweight, zero-build, plain-HTML CSS framework combining **predictable flexbox layout classes** (`sc-grid`, `sc-width-1-3@m`, `sc-flex`) with **crisp neutral components** (`sc-card`, `sc-button`, `sc-field`, `sc-listbox`, `sc-sidebar`).
 
