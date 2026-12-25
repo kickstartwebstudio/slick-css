@@ -249,9 +249,23 @@
         <div class="sc-container sc-navbar-inner">
           <a class="sc-navbar-brand" href="#navigation">Harbor Studio Brand</a>
           <nav aria-label="Centered example">
-            <ul class="sc-navbar-nav">
+            <ul class="sc-navbar-nav sc-navmenu" data-sc-navmenu>
               <li><a class="sc-navbar-link" href="#navigation" aria-current="page">Docs</a></li>
-              <li><a class="sc-navbar-link" href="#navigation">Components</a></li>
+              <li class="sc-navmenu-item" data-sc-navmenu-item>
+                <button class="sc-navbar-link sc-navmenu-trigger" type="button" data-sc-navmenu-toggle aria-expanded="false">Components</button>
+                <div class="sc-navmenu-panel">
+                  <div class="sc-grid sc-grid-small sc-child-width-1-2@s">
+                    <a class="sc-navmenu-card" href="#navigation">
+                      <span class="sc-navmenu-title">Layout</span>
+                      <span class="sc-navmenu-desc">Responsive flexbox grid and containers.</span>
+                    </a>
+                    <a class="sc-navmenu-card" href="#navigation">
+                      <span class="sc-navmenu-title">Forms</span>
+                      <span class="sc-navmenu-desc">Inputs, switches, and validation.</span>
+                    </a>
+                  </div>
+                </div>
+              </li>
               <li><a class="sc-navbar-link" href="#navigation">Themes</a></li>
             </ul>
           </nav>

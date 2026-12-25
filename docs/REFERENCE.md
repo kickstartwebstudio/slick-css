@@ -501,6 +501,8 @@ Wrappers: `.sc-chart` (300px), `.sc-chart-small` (200px), `.sc-chart-large` (400
 ### Navigation, Overlays & Dashboard Primitives
 
 - **Navbar:** `.sc-navbar`, `.sc-navbar-sticky`, `.sc-navbar-center` (centers `<nav>` or `.sc-navbar-nav` mathematically on `>= 960px` via 3-column grid; wraps as flex below `960px`), `.sc-navbar-inner`, `.sc-navbar-brand`, `.sc-navbar-nav`, `.sc-navbar-link`, `.sc-navbar-actions`.
+- **Navigation Menu (`data-sc-navmenu`, `data-sc-navmenu-item`, `data-sc-navmenu-toggle`):** Pure nested HTML mega-menu / dropdown navigation (`.sc-navmenu`, `.sc-navmenu-item`, `.sc-navmenu-trigger`, `.sc-navmenu-panel`, `.sc-navmenu-card`, `.sc-navmenu-title`, `.sc-navmenu-desc`). Opens on click/keyboard everywhere (`Escape`, `ArrowLeft`/`ArrowRight`, `ArrowDown`) and hover on fine-pointer desktop devices with a `150ms` close-intent delay.
+- **Mobile Navigation:** Floating bottom-right toggle (`.sc-mobile-toggle`) and optional docked bottom bar (`.sc-mobile-bar`, `.sc-mobile-bar-item`), both hidden on `>= 960px`, launching a full-screen `dialog.sc-dialog.sc-mobile-overlay` (`.sc-mobile-overlay-head`, `.sc-mobile-overlay-body`, `.sc-mobile-overlay-footer`, `.sc-mobile-list`, `.sc-mobile-link`, `.sc-mobile-group`, `.sc-mobile-sub`, `.sc-mobile-close`) via existing `data-sc-open` / `data-sc-close`.
 - **Menubar (`data-sc-menubar`):** `.sc-menubar` + `.sc-menubar-trigger` composing `.sc-dropdown` (`slick.js` handles hover-switch while open and `ArrowLeft`/`ArrowRight` menu switching).
 - **Breadcrumb:** `.sc-breadcrumb`, `.sc-breadcrumb-list`, `.sc-breadcrumb-item`, `.sc-breadcrumb-separator`, `.sc-breadcrumb-current`.
 - **Alert:** `.sc-alert`, `.sc-alert-destructive`, `.sc-alert-title`, `.sc-alert-description`.

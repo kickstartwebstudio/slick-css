@@ -41,6 +41,8 @@ export default function () {
       group: "Shell",
       items: [
         { title: "Navbar", href: "docs/components/navbar.html" },
+        { title: "Navigation menu", href: "docs/components/navmenu.html" },
+        { title: "Mobile navigation", href: "docs/components/mobile-nav.html" },
         { title: "Menubar", href: "docs/components/menubar.html" },
         { title: "Breadcrumb", href: "docs/components/breadcrumb.html" },
         { title: "Card", href: "docs/components/card.html" },

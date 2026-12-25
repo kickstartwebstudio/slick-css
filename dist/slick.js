@@ -691,6 +691,53 @@
 
   /* ---- 4.5 Sidebar ---- */
 
+  /* ---- 4.6 Navigation Menu ---- */
+
+  var navHoverQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+  var navCloseTimers = new WeakMap();
+  var navHoverOpenedAt = new WeakMap();
+
+  function cancelNavClose(item) {
+    var t = navCloseTimers.get(item);
+    if (t) {
+      clearTimeout(t);
+      navCloseTimers.delete(item);
+    }
+  }
+
+  function closeNavmenu(item, restoreFocus) {
+    if (!item) return;
+    cancelNavClose(item);
+    item.removeAttribute("data-state");
+    var toggle = item.querySelector("[data-sc-navmenu-toggle]");
+    var panel = item.querySelector(".sc-navmenu-panel");
+    if (toggle) toggle.setAttribute("aria-expanded", "false");
+    clearFloatingMenu(panel);
+    if (restoreFocus && toggle) toggle.focus();
+  }
+
+  function closeAllNavmenus(except) {
+    document.querySelectorAll('[data-sc-navmenu-item][data-state="open"]').forEach(function (item) {
+      if (item !== except) closeNavmenu(item, false);
+    });
+  }
+
+  function openNavmenu(item, focusFirst) {
+    if (!item) return;
+    var toggle = item.querySelector("[data-sc-navmenu-toggle]");
+    var panel = item.querySelector(".sc-navmenu-panel");
+    if (!toggle || !panel) return;
+    cancelNavClose(item);
+    closeAllNavmenus(item);
+    item.setAttribute("data-state", "open");
+    toggle.setAttribute("aria-expanded", "true");
+    positionFloatingMenu(item, toggle, panel, { alignEnd: false, matchWidth: false });
+    if (focusFirst) {
+      var first = panel.querySelector("a[href], button:not([disabled])");
+      if (first) first.focus();
+    }
+  }
+
   function setSidebarState(app, open, opener) {
     if (!app) return;
     app.setAttribute("data-sidebar", open ? "open" : "closed");
@@ -751,6 +798,7 @@
     closeAllDropdowns(null);
     closeAllListboxes(null);
     closeAllPopovers(null);
+    closeAllNavmenus(null);
   });
 
   window.addEventListener(
@@ -759,15 +807,17 @@
       var target = e.target;
       document
         .querySelectorAll(
-          '[data-sc-dropdown][data-state="open"], [data-sc-select][data-state="open"], [data-sc-combobox][data-state="open"], [data-sc-popover][data-state="open"]'
+          '[data-sc-dropdown][data-state="open"], [data-sc-select][data-state="open"], [data-sc-combobox][data-state="open"], [data-sc-popover][data-state="open"], [data-sc-navmenu-item][data-state="open"]'
         )
         .forEach(function (root) {
-          var menu = root.querySelector(".sc-dropdown-menu, .sc-listbox-menu, .sc-popover-content");
+          var menu = root.querySelector(".sc-dropdown-menu, .sc-listbox-menu, .sc-popover-content, .sc-navmenu-panel");
           if (menu && target && (target === menu || menu.contains(target))) return;
           if (root.hasAttribute("data-sc-dropdown")) {
             closeDropdown(root, false);
           } else if (root.hasAttribute("data-sc-popover")) {
             closePopover(root, false);
+          } else if (root.hasAttribute("data-sc-navmenu-item")) {
+            closeNavmenu(root, false);
           } else {
             closeListbox(root, false);
           }
@@ -896,7 +946,23 @@
       }
     }
 
-    // 5. Click outside dropdowns / listboxes / popovers
+    // 4c. Navmenu toggle click
+    var nmToggle = target.closest("[data-sc-navmenu-toggle]");
+    if (nmToggle) {
+      var nmItem = nmToggle.closest("[data-sc-navmenu-item]");
+      if (nmItem) {
+        var hoverAt = navHoverOpenedAt.get(nmItem) || 0;
+        navHoverOpenedAt.delete(nmItem);
+        if (nmItem.getAttribute("data-state") === "open" && Date.now() - hoverAt > 300) {
+          closeNavmenu(nmItem, false);
+        } else {
+          openNavmenu(nmItem, false);
+        }
+        return;
+      }
+    }
+
+    // 5. Click outside dropdowns / listboxes / popovers / navmenus
     if (!target.closest("[data-sc-dropdown]")) {
       closeAllDropdowns(null);
     }
@@ -905,6 +971,9 @@
     }
     if (!target.closest("[data-sc-popover]")) {
       closeAllPopovers(null);
+    }
+    if (!target.closest("[data-sc-navmenu-item]")) {
+      closeAllNavmenus(null);
     }
 
     // 6. Declarative toast trigger
@@ -983,6 +1052,17 @@
   document.addEventListener("mouseover", function (e) {
     var target = e.target;
     if (!target || target.nodeType !== 1) return;
+    if (navHoverQuery.matches) {
+      var nmItem = target.closest("[data-sc-navmenu-item]");
+      if (nmItem) {
+        cancelNavClose(nmItem);
+        if (nmItem.getAttribute("data-state") !== "open") {
+          navHoverOpenedAt.set(nmItem, Date.now());
+          openNavmenu(nmItem, false);
+        }
+        return;
+      }
+    }
     var mbTrig = target.closest("[data-sc-menubar] .sc-menubar-trigger");
     if (mbTrig) {
       var bar = mbTrig.closest("[data-sc-menubar]");
@@ -999,6 +1079,23 @@
       '[data-sc-select][data-state="open"], [data-sc-combobox][data-state="open"]'
     );
     if (root) setActiveOption(root, opt);
+  });
+
+  document.addEventListener("mouseout", function (e) {
+    if (!navHoverQuery.matches) return;
+    var target = e.target;
+    if (!target || target.nodeType !== 1) return;
+    var nmItem = target.closest("[data-sc-navmenu-item]");
+    if (!nmItem) return;
+    var rel = e.relatedTarget;
+    if (rel && nmItem.contains(rel)) return;
+    cancelNavClose(nmItem);
+    navCloseTimers.set(
+      nmItem,
+      setTimeout(function () {
+        closeNavmenu(nmItem, false);
+      }, 150)
+    );
   });
 
   document.addEventListener("input", function (e) {
@@ -1195,6 +1292,45 @@
       e.preventDefault();
       closePopover(openPop, true);
       return;
+    }
+
+    // 4d. Navmenu keyboard (Escape, ArrowDown, ArrowLeft, ArrowRight)
+    if (e.key === "Escape" && !document.querySelector("dialog.sc-dialog[open]")) {
+      var openNm =
+        target.closest('[data-sc-navmenu-item][data-state="open"]') ||
+        document.querySelector('[data-sc-navmenu-item][data-state="open"]');
+      if (openNm) {
+        e.preventDefault();
+        closeNavmenu(openNm, true);
+        return;
+      }
+    }
+    var nmTrigKey = target.closest("[data-sc-navmenu] [data-sc-navmenu-toggle]");
+    if (nmTrigKey && e.key === "ArrowDown") {
+      e.preventDefault();
+      openNavmenu(nmTrigKey.closest("[data-sc-navmenu-item]"), true);
+      return;
+    }
+    var nmTop = target.closest("[data-sc-navmenu] > li > a, [data-sc-navmenu] > li > [data-sc-navmenu-toggle]");
+    if (nmTop && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+      var nmRoot = nmTop.closest("[data-sc-navmenu]");
+      var nmTops = Array.prototype.slice.call(
+        nmRoot.querySelectorAll(":scope > li > a, :scope > li > [data-sc-navmenu-toggle]")
+      );
+      var nmIdx = nmTops.indexOf(nmTop);
+      if (nmIdx !== -1 && nmTops.length > 1) {
+        e.preventDefault();
+        var nextTop = nmTops[(nmIdx + (e.key === "ArrowRight" ? 1 : nmTops.length - 1)) % nmTops.length];
+        var hadOpen = Boolean(nmRoot.querySelector('[data-sc-navmenu-item][data-state="open"]'));
+        var nextNmItem = nextTop.closest("[data-sc-navmenu-item]");
+        if (hadOpen && nextNmItem) {
+          openNavmenu(nextNmItem, false);
+        } else {
+          closeAllNavmenus(null);
+        }
+        nextTop.focus();
+        return;
+      }
     }
 
     // 5. Dropdown menu keyboard navigation

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slick CSS — Navigation Menu & Mobile Nav Tests</title>
+  <link rel="stylesheet" href="../dist/slick.min.css">
+</head>
+<body>
+  <header class="sc-navbar sc-navbar-sticky">
+    <div class="sc-container sc-navbar-inner">
+      <a class="sc-navbar-brand" href="#top">Harbor Studio</a>
+      <nav aria-label="Primary">
+        <ul class="sc-navbar-nav sc-navmenu" data-sc-navmenu id="nm">
+          <li><a class="sc-navbar-link" href="#top" aria-current="page">Home</a></li>
+          <li class="sc-navmenu-item" data-sc-navmenu-item id="nm-1">
+            <button class="sc-navbar-link sc-navmenu-trigger" type="button" data-sc-navmenu-toggle aria-expanded="false" id="nm-t-1">Services</button>
+            <div class="sc-navmenu-panel" id="nm-p-1">
+              <div class="sc-grid sc-grid-small sc-child-width-1-2@s">
+                <a class="sc-navmenu-card" href="#design" id="nm-link-1">
+                  <span class="sc-navmenu-title">Web Design</span>
+                  <span class="sc-navmenu-desc">Responsive brand and marketing sites.</span>
+                </a>
+                <a class="sc-navmenu-card" href="#cms">
+                  <span class="sc-navmenu-title">CMS Integration</span>
+                  <span class="sc-navmenu-desc">Server-rendered content workflows.</span>
+                </a>
+                <a class="sc-navmenu-card" href="#systems">
+                  <span class="sc-navmenu-title">Design Systems</span>
+                  <span class="sc-navmenu-desc">Accessible reusable component kits.</span>
+                </a>
+                <a class="sc-navmenu-card" href="#perf">
+                  <span class="sc-navmenu-title">Performance</span>
+                  <span class="sc-navmenu-desc">Lightweight static delivery.</span>
+                </a>
+              </div>
+            </div>
+          </li>
+          <li class="sc-navmenu-item" data-sc-navmenu-item id="nm-2">
+            <button class="sc-navbar-link sc-navmenu-trigger" type="button" data-sc-navmenu-toggle aria-expanded="false" id="nm-t-2">Resources</button>
+            <div class="sc-navmenu-panel" id="nm-p-2">
+              <a class="sc-navmenu-card" href="#guides">
+                <span class="sc-navmenu-title">Guides</span>
+                <span class="sc-navmenu-desc">Step-by-step plain HTML patterns.</span>
+              </a>
+              <a class="sc-navmenu-card" href="#themes">
+                <span class="sc-navmenu-title">Themes</span>
+                <span class="sc-navmenu-desc">Custom brand token packs.</span>
+              </a>
+            </div>
+          </li>
+          <li><a class="sc-navbar-link" href="#pricing">Pricing</a></li>
+        </ul>
+      </nav>
+      <div class="sc-navbar-actions">
+        <button class="sc-button sc-button-small" type="button">Get started</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="sc-container sc-section sc-section-small" id="top">
+    <h1 style="margin-top:0">Navigation &amp; Mobile Menu</h1>
+    <p class="sc-text-muted">Pure nested HTML patterns with zero per-item configuration.</p>
+    <div style="height: 600px"></div>
+  </main>
+
+  <!-- Floating bottom-right mobile toggle -->
+  <button class="sc-mobile-toggle" type="button" id="mob-toggle" data-sc-open="#mobile-menu" aria-controls="mobile-menu">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 17h16"/></svg>
+    <span>Menu</span>
+  </button>
+
+  <!-- Native bottom bar variant (tested alongside floating toggle) -->
+  <nav class="sc-mobile-bar" id="mob-bar" aria-label="Mobile quick navigation">
+    <a class="sc-mobile-bar-item" href="#top" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Home</span>
+    </a>
+    <a class="sc-mobile-bar-item" href="#work">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg>
+      <span>Work</span>
+    </a>
+    <a class="sc-mobile-bar-item" href="#pricing">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M9 11h6"/></svg>
+      <span>Pricing</span>
+    </a>
+    <button class="sc-mobile-bar-item" type="button" id="mob-bar-menu" data-sc-open="#mobile-menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 17h16"/></svg>
+      <span>Menu</span>
+    </button>
+  </nav>
+
+  <!-- Full-screen mobile overlay -->
+  <dialog class="sc-dialog sc-mobile-overlay" id="mobile-menu" aria-label="Mobile navigation">
+    <div class="sc-mobile-overlay-head">
+      <span class="sc-navbar-brand">Harbor Studio</span>
+      <span class="sc-text-small sc-text-muted">Navigation</span>
+    </div>
+    <div class="sc-mobile-overlay-body">
+      <ul class="sc-mobile-list">
+        <li><a class="sc-mobile-link" href="#top" aria-current="page">Home</a></li>
+        <li>
+          <details class="sc-mobile-group" id="mob-grp-1">
+            <summary class="sc-mobile-link" id="mob-sum-1">Services</summary>
+            <ul class="sc-mobile-sub" id="mob-sub-1">
+              <li><a href="#design">Web Design</a></li>
+              <li><a href="#cms">CMS Integration</a></li>
+              <li><a href="#systems">Design Systems</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a class="sc-mobile-link" href="#pricing">Pricing</a></li>
+        <li><a class="sc-mobile-link" href="#blog">Blog</a></li>
+      </ul>
+    </div>
+    <div class="sc-mobile-overlay-footer">
+      <button class="sc-button sc-flex-1" type="button">Start a project</button>
+      <button class="sc-button sc-button-outline" type="button">Sign in</button>
+    </div>
+    <button class="sc-mobile-close" type="button" id="mob-close" data-sc-close>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      <span>Close</span>
+    </button>
+  </dialog>
+
+  <script src="../dist/slick.min.js"></script>
+</body>
+</html>
