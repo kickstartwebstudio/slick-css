@@ -4,6 +4,15 @@ All notable changes to Slick CSS are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Before `1.0.0`, minor releases may introduce breaking changes; patch releases never do.
 
+## [0.6.0] - 2026-12-25
+
+### Added
+- **Navigation Menu (`.sc-navmenu`):** pure nested-HTML desktop dropdown and multi-column mega-menu (`data-sc-navmenu`, `data-sc-navmenu-item`, `data-sc-navmenu-toggle`) with zero per-item IDs, pointer-safe hover with close-intent delay, keyboard navigation (`Escape`, `ArrowLeft`, `ArrowRight`, `ArrowDown`), and viewport-clamped panels.
+- **Mobile Navigation:**
+  - Floating bottom-right thumb-zone toggle (`.sc-mobile-toggle`, safe-area aware, hidden at `>= 960px`).
+  - Full-screen native `<dialog>` overlay (`dialog.sc-dialog.sc-mobile-overlay`) with pure nested-HTML expandable `<details class="sc-mobile-group">` submenus and a same-spot bottom-right `.sc-mobile-close` button.
+  - Optional native-app bottom navigation bar (`.sc-mobile-bar`, `.sc-mobile-bar-item`) that can also launch the full-screen overlay via `data-sc-open`.
+
 ## [0.5.2] - 2026-12-25
 
 ### Added
