@@ -402,7 +402,7 @@ Preferred over `.sc-select` when you want a custom themed popover. Submits via `
 
 ### Description list
 
-Opt-in metadata list styling for `<dl>` (bare `<dl>` and `<dd>` keep browser defaults). Use `.sc-description-list` for uppercase muted `<dt>` labels and flush-left `<dd>` values; add `.sc-description-list-divider` to separate flat rows with a hairline border.
+Opt-in metadata list styling for `<dl>` (bare `<dl>` and `<dd>` keep browser defaults). Use `.sc-description-list` for uppercase muted `<dt>` labels, flush-left `<dd>` values, and `20px` bottom margin (`0` on `:last-child`); add `.sc-description-list-divider` to separate flat rows with a hairline border.
 
 ```html
 <dl class="sc-description-list sc-description-list-divider">
@@ -500,7 +500,7 @@ Wrappers: `.sc-chart` (300px), `.sc-chart-small` (200px), `.sc-chart-large` (400
 
 ### Navigation, Overlays & Dashboard Primitives
 
-- **Navbar:** `.sc-navbar`, `.sc-navbar-sticky`, `.sc-navbar-inner`, `.sc-navbar-brand`, `.sc-navbar-nav`, `.sc-navbar-link`, `.sc-navbar-actions`.
+- **Navbar:** `.sc-navbar`, `.sc-navbar-sticky`, `.sc-navbar-center` (centers `<nav>` or `.sc-navbar-nav` mathematically on `>= 960px` via 3-column grid; wraps as flex below `960px`), `.sc-navbar-inner`, `.sc-navbar-brand`, `.sc-navbar-nav`, `.sc-navbar-link`, `.sc-navbar-actions`.
 - **Menubar (`data-sc-menubar`):** `.sc-menubar` + `.sc-menubar-trigger` composing `.sc-dropdown` (`slick.js` handles hover-switch while open and `ArrowLeft`/`ArrowRight` menu switching).
 - **Breadcrumb:** `.sc-breadcrumb`, `.sc-breadcrumb-list`, `.sc-breadcrumb-item`, `.sc-breadcrumb-separator`, `.sc-breadcrumb-current`.
 - **Alert:** `.sc-alert`, `.sc-alert-destructive`, `.sc-alert-title`, `.sc-alert-description`.

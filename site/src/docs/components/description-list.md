@@ -22,7 +22,7 @@ related:
 
 ## Usage
 
-Add `.sc-description-list` to a `<dl>` to render uppercase muted `<dt>` labels and flush-left `<dd>` values without altering bare browser `<dl>` defaults elsewhere.
+Add `.sc-description-list` to a `<dl>` to render uppercase muted `<dt>` labels and flush-left `<dd>` values without altering bare browser `<dl>` defaults elsewhere. `.sc-description-list` applies `20px` bottom margin (`0` on `:last-child`) so stacked lists space cleanly.
 
 ```html live label="Basic description list"
 <dl class="sc-description-list">

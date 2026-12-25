@@ -117,6 +117,35 @@
         </div>
       </dl>
     </div>
+
+    <!-- 4. Stacked description list margin test -->
+    <div class="sc-margin" id="dl-stack-wrap">
+      <dl class="sc-description-list" id="dl-stacked-1">
+        <dt>First list</dt>
+        <dd>Should have 20px bottom margin.</dd>
+      </dl>
+      <dl class="sc-description-list" id="dl-stacked-2">
+        <dt>Second list</dt>
+        <dd>Last child should have 0px bottom margin.</dd>
+      </dl>
+    </div>
+
+    <!-- 5. Centered navbar test -->
+    <header class="sc-navbar sc-navbar-center sc-margin" id="nb-center">
+      <div class="sc-container sc-navbar-inner">
+        <a class="sc-navbar-brand" href="#nb-center">Longer Studio Brand Name</a>
+        <nav aria-label="Primary">
+          <ul class="sc-navbar-nav">
+            <li><a class="sc-navbar-link" href="#nb-center" aria-current="page">Docs</a></li>
+            <li><a class="sc-navbar-link" href="#nb-center">Pricing</a></li>
+            <li><a class="sc-navbar-link" href="#nb-center">Blog</a></li>
+          </ul>
+        </nav>
+        <div class="sc-navbar-actions">
+          <button class="sc-button sc-button-outline sc-button-small" type="button">Go</button>
+        </div>
+      </div>
+    </header>
   </main>
 </body>
 </html>

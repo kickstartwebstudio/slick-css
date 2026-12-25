@@ -1,5 +1,9 @@
 .sc-description-list {
-  margin: 0;
+  margin: 0 0 20px 0;
+}
+
+.sc-description-list:last-child {
+  margin-bottom: 0;
 }
 
 .sc-description-list dt {

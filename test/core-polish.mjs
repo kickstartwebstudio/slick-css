@@ -53,6 +53,19 @@ try {
         return { top: r.top, width: r.width };
       });
       const dlGridDds = [...dlGrid.querySelectorAll("dd")].map((el) => cs(el).marginInlineStart);
+      const dlSt1 = document.getElementById("dl-stacked-1");
+      const dlSt2 = document.getElementById("dl-stacked-2");
+      const nbCenter = document.getElementById("nb-center");
+      const nbInner = nbCenter.querySelector(".sc-navbar-inner");
+      const nbNav = nbCenter.querySelector("nav");
+      const nbBrand = nbCenter.querySelector(".sc-navbar-brand");
+      const nbActions = nbCenter.querySelector(".sc-navbar-actions");
+      const nbInnerRect = nbInner.getBoundingClientRect();
+      const nbNavRect = nbNav.getBoundingClientRect();
+      const nbBrandRect = nbBrand.getBoundingClientRect();
+      const nbActionsRect = nbActions.getBoundingClientRect();
+      const nbInnerPadL = parseFloat(cs(nbInner).paddingLeft);
+      const nbInnerPadR = parseFloat(cs(nbInner).paddingRight);
 
       return {
         scrollWidth: document.documentElement.scrollWidth,
@@ -82,6 +95,16 @@ try {
         dlDivDt2PaddingTop: parseFloat(cs(dlDivDts[1]).paddingTop),
         dlGridItems,
         dlGridDds,
+        dlSt1MarginTop: parseFloat(cs(dlSt1).marginTop),
+        dlSt1MarginBottom: parseFloat(cs(dlSt1).marginBottom),
+        dlSt2MarginBottom: parseFloat(cs(dlSt2).marginBottom),
+        nbInnerDisplay: cs(nbInner).display,
+        nbInnerCenterX: nbInnerRect.left + nbInnerRect.width / 2,
+        nbNavCenterX: nbNavRect.left + nbNavRect.width / 2,
+        nbBrandLeft: nbBrandRect.left,
+        nbInnerContentLeft: nbInnerRect.left + nbInnerPadL,
+        nbActionsRight: nbActionsRect.right,
+        nbInnerContentRight: nbInnerRect.right - nbInnerPadR,
       };
     });
 
@@ -118,6 +141,24 @@ try {
     assert.ok(Math.abs(desktop.dlGridItems[0].top - desktop.dlGridItems[1].top) < 1, `[${mode}] #dl-grid items share one row`);
     assert.deepEqual(desktop.dlGridDds, ["0px", "0px"], `[${mode}] #dl-grid dd margin-inline-start 0px`);
 
+    assert.equal(desktop.dlSt1MarginTop, 0, `[${mode}] #dl-stacked-1 margin-top 0px`);
+    assert.equal(desktop.dlSt1MarginBottom, 20, `[${mode}] #dl-stacked-1 margin-bottom 20px`);
+    assert.equal(desktop.dlSt2MarginBottom, 0, `[${mode}] #dl-stacked-2 (:last-child) margin-bottom 0px`);
+
+    assert.equal(desktop.nbInnerDisplay, "grid", `[${mode} 1200px] .sc-navbar-center .sc-navbar-inner display: grid`);
+    assert.ok(
+      Math.abs(desktop.nbNavCenterX - desktop.nbInnerCenterX) <= 2,
+      `[${mode} 1200px] .sc-navbar-center <nav> centered (${desktop.nbNavCenterX} vs ${desktop.nbInnerCenterX})`
+    );
+    assert.ok(
+      Math.abs(desktop.nbBrandLeft - desktop.nbInnerContentLeft) <= 2,
+      `[${mode} 1200px] .sc-navbar-center brand aligned start`
+    );
+    assert.ok(
+      Math.abs(desktop.nbActionsRight - desktop.nbInnerContentRight) <= 2,
+      `[${mode} 1200px] .sc-navbar-center actions aligned end`
+    );
+
     // 375px layout checks
     await page.setViewportSize({ width: 375, height: 900 });
     await page.waitForTimeout(30);
@@ -125,15 +166,18 @@ try {
       const r1 = document.getElementById("grid-field-1").getBoundingClientRect();
       const r2 = document.getElementById("grid-field-2").getBoundingClientRect();
       const gw = document.getElementById("field-grid").getBoundingClientRect().width;
+      const nbInnerDisp = getComputedStyle(document.querySelector("#nb-center .sc-navbar-inner")).display;
       return {
         scrollWidth: document.documentElement.scrollWidth,
         innerWidth: window.innerWidth,
         r1: { bottom: r1.bottom, width: r1.width },
         r2: { top: r2.top, width: r2.width },
         gw,
+        nbInnerDisp,
       };
     });
     assert.ok(mobile.scrollWidth <= mobile.innerWidth, `[${mode} 375px] no horizontal overflow`);
+    assert.equal(mobile.nbInnerDisp, "flex", `[${mode} 375px] .sc-navbar-center falls back to flex`);
     assert.ok(mobile.r2.top > mobile.r1.bottom - 1, `[${mode} 375px] .sc-field grid items stack vertically`);
     assert.ok(Math.abs(mobile.r1.width - mobile.gw) <= 1, `[${mode} 375px] .sc-field 1 full width`);
     assert.ok(Math.abs(mobile.r2.width - mobile.gw) <= 1, `[${mode} 375px] .sc-field 2 full width`);
