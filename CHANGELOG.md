@@ -4,6 +4,15 @@ All notable changes to Slick CSS are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Before `1.0.0`, minor releases may introduce breaking changes; patch releases never do.
 
+## [0.5.2] - 2026-12-25
+
+### Added
+- **Centered navbar modifier:** `.sc-navbar-center` mathematically centers `.sc-navbar-nav` (with or without a `<nav>` wrapper) on viewports `>= 960px` using a `1fr auto 1fr` grid while keeping brand left, actions right, and wrapping flex on smaller screens.
+- **Interactive Theme Builder:** static offline-ready Theme Builder in the documentation site (`site/theme-builder/`) with live WCAG contrast reporting, light/dark preview, Copy/Download/Import CSS, and shareable URL hash state.
+
+### Changed
+- **Description list rhythm:** `.sc-description-list` now applies `20px` bottom margin (`0` on `:last-child`) so stacked metadata lists space cleanly by default.
+
 ## [0.5.1] - 2026-12-24
 
 ### Added

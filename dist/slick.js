@@ -1289,6 +1289,6 @@
     openDialog: openDialog,
     closeDialog: closeDialog,
     setValue: setValue,
-    version: "0.5.1",
+    version: "0.5.2",
   };
 })();
