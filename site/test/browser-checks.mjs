@@ -66,12 +66,22 @@ function rgbToHex(r, g, b) {
 async function auditPageHygiene(page, rel, mode, contrastRatio, browserName) {
   const errors = [];
 
-  await page.evaluate((isDark) => {
+  await page.evaluate(async (isDark) => {
     document.documentElement.classList.toggle("sc-dark", isDark);
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const anims =
+      typeof document.getAnimations === "function"
+        ? document.getAnimations().filter((a) => {
+            if (typeof CSSTransition !== "undefined") return a instanceof CSSTransition;
+            const timing = a.effect && a.effect.getTiming ? a.effect.getTiming() : null;
+            return timing && timing.iterations !== Infinity;
+          })
+        : [];
+    if (anims.length) {
+      await Promise.all(anims.map((a) => a.finished.catch(() => {})));
+    }
+    await new Promise((r) => requestAnimationFrame(r));
   }, mode === "dark");
-
-  // Wait for Slick CSS 150ms color/background transitions to settle
-  await page.waitForTimeout(260);
 
   const report = await page.evaluate(() => {
     const out = {
