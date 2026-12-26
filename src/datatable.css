@@ -81,8 +81,3 @@ th[aria-sort="descending"] .sc-table-sort::after {
   opacity: 1;
   transform: translateY(-2px) rotate(45deg);
 }
-
-.sc-datatable-empty[hidden],
-.sc-table tbody tr[hidden] {
-  display: none;
-}

@@ -120,10 +120,6 @@
   transition-delay: 0s;
 }
 
-.sc-listbox-group[hidden] {
-  display: none;
-}
-
 .sc-listbox-group-label {
   padding: 6px 8px;
   font-size: 0.75rem;
@@ -166,10 +162,6 @@
   pointer-events: none;
 }
 
-.sc-listbox-option[hidden] {
-  display: none;
-}
-
 .sc-listbox-search {
   display: block;
   width: calc(100% + 8px);
@@ -194,8 +186,4 @@
   text-align: center;
   font-size: 0.875rem;
   color: var(--sc-muted-foreground);
-}
-
-.sc-listbox-empty[hidden] {
-  display: none;
 }

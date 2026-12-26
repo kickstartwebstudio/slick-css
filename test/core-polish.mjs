@@ -181,6 +181,30 @@ try {
     assert.ok(mobile.r2.top > mobile.r1.bottom - 1, `[${mode} 375px] .sc-field grid items stack vertically`);
     assert.ok(Math.abs(mobile.r1.width - mobile.gw) <= 1, `[${mode} 375px] .sc-field 1 full width`);
     assert.ok(Math.abs(mobile.r2.width - mobile.gw) <= 1, `[${mode} 375px] .sc-field 2 full width`);
+
+    // 6. [hidden] attribute checks
+    const hiddenCheck = await page.evaluate(() => {
+      const ids = ["hid-field-group", "hid-badge", "hid-flex", "hid-grid", "hid-button", "hid-card"];
+      const hidden = ids.map((id) => {
+        const el = document.getElementById(id);
+        return {
+          id,
+          display: getComputedStyle(el).display,
+          height: el.getBoundingClientRect().height,
+        };
+      });
+      const untilFound = getComputedStyle(document.getElementById("hid-until-found")).display;
+      return { hidden, untilFound };
+    });
+    for (const item of hiddenCheck.hidden) {
+      assert.equal(item.display, "none", `[${mode}] #${item.id}[hidden] display must be none`);
+      assert.equal(item.height, 0, `[${mode}] #${item.id}[hidden] height must be 0`);
+    }
+    assert.notEqual(
+      hiddenCheck.untilFound,
+      "none",
+      `[${mode}] #hid-until-found[hidden="until-found"] must not be forced to display: none`
+    );
   }
 
   console.log(`ALL CORE-POLISH TESTS PASSED (${browserName})`);

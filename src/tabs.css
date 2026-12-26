@@ -63,7 +63,3 @@
   flex: 1;
   outline: none;
 }
-
-.sc-tabs-content[hidden] {
-  display: none;
-}

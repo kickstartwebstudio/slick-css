@@ -58,3 +58,7 @@
 .sc-scroll-locked {
   overflow: hidden;
 }
+
+[hidden]:not([hidden="until-found"]) {
+  display: none !important;
+}
