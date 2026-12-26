@@ -1,4 +1,4 @@
-import { deriveTheme, parseThemeHeader } from "../assets/theme-derive.mjs";
+import { BRAND_TOKENS, deriveTheme, oklchToHex, parseThemeHeader } from "../assets/theme-derive.mjs";
 
 const PRESETS = {
   neutral: {
@@ -43,7 +43,66 @@ const PRESETS = {
   },
 };
 
+const TOKEN_GROUPS = [
+  {
+    id: "brand",
+    label: "Brand & Interactive",
+    tokens: [
+      "--sc-primary",
+      "--sc-primary-foreground",
+      "--sc-highlight",
+      "--sc-highlight-foreground",
+      "--sc-highlight-text",
+      "--sc-secondary",
+      "--sc-secondary-foreground",
+      "--sc-accent",
+      "--sc-accent-foreground",
+      "--sc-ring",
+    ],
+  },
+  {
+    id: "surfaces",
+    label: "Surfaces & Borders",
+    tokens: [
+      "--sc-background",
+      "--sc-foreground",
+      "--sc-card",
+      "--sc-card-foreground",
+      "--sc-popover",
+      "--sc-popover-foreground",
+      "--sc-muted",
+      "--sc-muted-foreground",
+      "--sc-border",
+      "--sc-input",
+    ],
+  },
+  {
+    id: "status",
+    label: "Status Colors",
+    tokens: ["--sc-info", "--sc-success", "--sc-warning", "--sc-destructive"],
+  },
+  {
+    id: "sidebar",
+    label: "Sidebar",
+    tokens: [
+      "--sc-sidebar",
+      "--sc-sidebar-foreground",
+      "--sc-sidebar-accent",
+      "--sc-sidebar-accent-foreground",
+      "--sc-sidebar-border",
+    ],
+  },
+  {
+    id: "charts",
+    label: "Charts",
+    tokens: ["--sc-chart-1", "--sc-chart-2", "--sc-chart-3", "--sc-chart-4", "--sc-chart-5"],
+  },
+];
+
+const ALL_TOKENS = new Set(TOKEN_GROUPS.flatMap((g) => g.tokens));
+const BRAND_SET = new Set(BRAND_TOKENS);
 const HEX_RE = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
+const OKLCH_RE = /^oklch\(\s*([0-9.]+)\s+([0-9.]+)\s+([0-9.]+)(?:\s*\/\s*[0-9.]+%?)?\s*\)$/;
 const NAME_RE = /^[a-z0-9][a-z0-9-]*$/;
 const RADII = new Set(["0rem", "0.375rem", "0.5rem", "0.625rem", "0.75rem", "1rem"]);
 
@@ -52,6 +111,13 @@ const $ = (id) => document.getElementById(id);
 const els = {
   liveStyle: $("tb-live-style"),
   preset: $("tb-preset"),
+  builderHint: $("tb-builder-hint"),
+  basicPanel: $("tb-basic-panel"),
+  advPanel: $("tb-advanced-panel"),
+  advSummary: $("tb-adv-summary"),
+  advGroups: $("tb-adv-groups"),
+  resetAll: $("tb-reset-all"),
+  contrastLabel: $("tb-contrast-label"),
   name: $("tb-name"),
   nameErr: $("tb-name-error"),
   priColor: $("tb-primary-color"),
@@ -82,10 +148,62 @@ const els = {
 };
 
 function expandHex(hex) {
-  const s = hex.trim().toLowerCase();
+  const s = String(hex || "").trim().toLowerCase();
   if (!HEX_RE.test(s)) return null;
   if (s.length === 4) return `#${s[1]}${s[1]}${s[2]}${s[2]}${s[3]}${s[3]}`;
   return s;
+}
+
+function normalizeTokenValue(val) {
+  if (typeof val !== "string" || /[;{}\r\n]/.test(val)) return null;
+  const s = val.trim();
+  const hex = expandHex(s);
+  if (hex) return hex;
+  if (OKLCH_RE.test(s)) return s;
+  return null;
+}
+
+function tokenToPickerHex(val) {
+  const hex = expandHex(val);
+  if (hex) return hex;
+  const m = String(val || "").trim().match(OKLCH_RE);
+  if (!m) return "#000000";
+  return oklchToHex({ l: parseFloat(m[1]), c: parseFloat(m[2]), h: parseFloat(m[3]) });
+}
+
+function sanitizeOverrides(raw) {
+  const out = { light: {}, dark: {} };
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+  for (const mode of ["light", "dark"]) {
+    const src = raw[mode];
+    if (!src || typeof src !== "object" || Array.isArray(src)) continue;
+    for (const [k, v] of Object.entries(src)) {
+      if (!ALL_TOKENS.has(k)) continue;
+      const norm = normalizeTokenValue(v);
+      if (norm) out[mode][k] = norm;
+    }
+  }
+  return out;
+}
+
+function compactOverrides(ov) {
+  const out = {};
+  if (ov?.light && Object.keys(ov.light).length) out.light = { ...ov.light };
+  if (ov?.dark && Object.keys(ov.dark).length) out.dark = { ...ov.dark };
+  return Object.keys(out).length ? out : undefined;
+}
+
+function totalOverrideCount(ov) {
+  return Object.keys(ov?.light || {}).length + Object.keys(ov?.dark || {}).length;
+}
+
+function hasNonBrandOverride(ov) {
+  for (const mode of ["light", "dark"]) {
+    for (const k of Object.keys(ov?.[mode] || {})) {
+      if (!BRAND_SET.has(k)) return true;
+    }
+  }
+  return false;
 }
 
 function readHashState() {
@@ -103,6 +221,15 @@ function readHashState() {
     const extra = extraRaw
       ? extraRaw.split(",").map(expandHex).filter(Boolean).slice(0, 3)
       : [];
+    let overrides = { light: {}, dark: {} };
+    const ovRaw = p.get("ov");
+    if (ovRaw) {
+      try {
+        overrides = sanitizeOverrides(JSON.parse(ovRaw));
+      } catch {
+        overrides = { light: {}, dark: {} };
+      }
+    }
     return {
       name,
       primary,
@@ -113,14 +240,25 @@ function readHashState() {
       ringFollows: p.get("ringFollows") === "highlight" ? "highlight" : "primary",
       radius: RADII.has(radius) ? radius : "0.625rem",
       mode: p.get("mode") === "dark" ? "dark" : "light",
+      builder: p.get("builder") === "advanced" ? "advanced" : "basic",
+      scope: p.get("scope") === "brand" ? "brand" : "full",
+      overrides,
     };
   } catch {
     return null;
   }
 }
 
-let state = readHashState() || { ...PRESETS.harbor, extra: [], mode: "light" };
+let state = readHashState() || {
+  ...PRESETS.harbor,
+  extra: [],
+  mode: "light",
+  builder: "basic",
+  scope: "full",
+  overrides: { light: {}, dark: {} },
+};
 let lastExportCss = "";
+const tokenInputs = new Map();
 
 function setError(el, msg) {
   if (!el) return;
@@ -143,15 +281,35 @@ function writeHash() {
   p.set("radius", state.radius);
   if (state.extra.length) p.set("extra", state.extra.join(","));
   p.set("mode", state.mode);
+  if (state.builder === "advanced") p.set("builder", "advanced");
+  if (state.scope === "brand") p.set("scope", "brand");
+  const ov = compactOverrides(state.overrides);
+  if (ov) p.set("ov", JSON.stringify(ov));
   history.replaceState(null, "", "#" + p.toString());
 }
 
-function syncModeButtons() {
-  document.querySelectorAll("[data-tb-mode]").forEach((btn) => {
-    const active = btn.getAttribute("data-tb-mode") === state.mode;
+function syncToggleGroup(selector, attr, value) {
+  document.querySelectorAll(selector).forEach((btn) => {
+    const active = btn.getAttribute(attr) === value;
     btn.setAttribute("aria-pressed", String(active));
     btn.classList.toggle("sc-button-ghost", !active);
   });
+}
+
+function syncBuilderUi() {
+  const isAdv = state.builder === "advanced";
+  syncToggleGroup("[data-tb-builder]", "data-tb-builder", state.builder);
+  els.basicPanel.hidden = isAdv;
+  els.advPanel.hidden = !isAdv;
+  els.builderHint.hidden = isAdv;
+}
+
+function syncScopeButtons() {
+  syncToggleGroup("[data-tb-scope]", "data-tb-scope", state.scope);
+}
+
+function syncModeButtons() {
+  syncToggleGroup("[data-tb-mode]", "data-tb-mode", state.mode);
 }
 
 function syncControls() {
@@ -167,6 +325,131 @@ function syncControls() {
   els.sidebar.value = state.sidebar;
   renderExtraControls();
   syncModeButtons();
+  syncBuilderUi();
+  syncScopeButtons();
+}
+
+function buildAdvancedGroups() {
+  els.advGroups.replaceChildren();
+  TOKEN_GROUPS.forEach((group, gIdx) => {
+    const details = document.createElement("details");
+    details.className = "tb-adv-group";
+    if (gIdx === 0) details.open = true;
+
+    const summary = document.createElement("summary");
+    const labelSpan = document.createElement("span");
+    labelSpan.textContent = `${group.label} (${group.tokens.length})`;
+    const badgeSpan = document.createElement("span");
+    badgeSpan.className = "sc-badge sc-badge-highlight tb-adv-badge";
+    badgeSpan.hidden = true;
+    badgeSpan.setAttribute("data-tb-group-badge", group.id);
+    summary.append(labelSpan, badgeSpan);
+
+    const rowsWrap = document.createElement("div");
+    rowsWrap.className = "tb-adv-rows";
+
+    for (const token of group.tokens) {
+      const row = document.createElement("div");
+      row.className = "tb-token-row";
+
+      const nameEl = document.createElement("span");
+      nameEl.className = "tb-token-name";
+      nameEl.title = token;
+      const dot = document.createElement("span");
+      dot.className = "tb-dot-edited";
+      dot.hidden = true;
+      const nameText = document.createElement("span");
+      nameText.textContent = token;
+      nameEl.append(dot, nameText);
+
+      const picker = document.createElement("input");
+      picker.type = "color";
+      picker.className = "tb-swatch tb-swatch-sm";
+      picker.setAttribute("aria-label", `${token} color picker`);
+
+      const hexInput = document.createElement("input");
+      hexInput.type = "text";
+      hexInput.className = "sc-input tb-token-hex";
+      hexInput.spellcheck = false;
+      hexInput.autocomplete = "off";
+      hexInput.setAttribute("data-tb-token", token);
+      hexInput.setAttribute("aria-label", `${token} value`);
+
+      const resetBtn = document.createElement("button");
+      resetBtn.type = "button";
+      resetBtn.className = "tb-reset-btn";
+      resetBtn.textContent = "↺";
+      resetBtn.title = `Reset ${token} to derived`;
+      resetBtn.setAttribute("data-tb-reset", token);
+      resetBtn.setAttribute("aria-label", `Reset ${token}`);
+      resetBtn.disabled = true;
+
+      picker.addEventListener("input", () => {
+        const val = picker.value.toLowerCase();
+        state.overrides[state.mode][token] = val;
+        hexInput.value = val;
+        applyState();
+      });
+
+      hexInput.addEventListener("input", () => {
+        const norm = normalizeTokenValue(hexInput.value);
+        if (!norm) return;
+        state.overrides[state.mode][token] = norm;
+        picker.value = tokenToPickerHex(norm);
+        applyState();
+      });
+
+      resetBtn.addEventListener("click", () => {
+        delete state.overrides[state.mode][token];
+        applyState();
+      });
+
+      row.append(nameEl, picker, hexInput, resetBtn);
+      rowsWrap.append(row);
+      tokenInputs.set(token, { dot, picker, hexInput, resetBtn });
+    }
+
+    details.append(summary, rowsWrap);
+    els.advGroups.append(details);
+  });
+}
+
+function syncAdvancedValues(tokens) {
+  const mode = state.mode;
+  const modeMap = tokens[mode];
+  const modeOv = state.overrides[mode];
+  const modeLabel = mode === "dark" ? "Dark" : "Light";
+  const activeCount = Object.keys(modeOv).length;
+  const allCount = totalOverrideCount(state.overrides);
+
+  els.advSummary.textContent = activeCount
+    ? `${modeLabel} tokens · ${activeCount} overridden`
+    : `${modeLabel} tokens · Derived`;
+  els.resetAll.disabled = allCount === 0;
+
+  for (const group of TOKEN_GROUPS) {
+    let edited = 0;
+    for (const token of group.tokens) {
+      const refs = tokenInputs.get(token);
+      if (!refs) continue;
+      const isEdited = Object.prototype.hasOwnProperty.call(modeOv, token);
+      if (isEdited) edited += 1;
+      const val = modeMap[token];
+      refs.dot.hidden = !isEdited;
+      refs.resetBtn.disabled = !isEdited;
+      if (document.activeElement !== refs.hexInput) {
+        refs.hexInput.value = val;
+      }
+      if (document.activeElement !== refs.picker) {
+        refs.picker.value = tokenToPickerHex(val);
+      }
+    }
+    const badge = els.advGroups.querySelector(`[data-tb-group-badge="${group.id}"]`);
+    if (badge) {
+      badge.hidden = edited === 0;
+      badge.textContent = `${edited} edited`;
+    }
+  }
 }
 
 function renderExtraControls() {
@@ -218,6 +501,8 @@ function renderExtraControls() {
 }
 
 function renderContrast(report) {
+  const modeLabel = state.mode === "dark" ? "Dark" : "Light";
+  els.contrastLabel.textContent = `Contrast check (${modeLabel})`;
   els.contrastList.replaceChildren();
   const modePairs = report.pairs.filter((p) => p.mode === state.mode);
   for (const pair of modePairs) {
@@ -285,6 +570,7 @@ function applyState({ updateHash = true } = {}) {
   setError(els.priErr, "");
   setError(els.hiErr, "");
 
+  const ov = compactOverrides(state.overrides);
   const opts = {
     name: state.name,
     primary: state.primary,
@@ -294,6 +580,8 @@ function applyState({ updateHash = true } = {}) {
     ringFollows: state.ringFollows,
     sidebar: state.sidebar,
     radius: state.radius,
+    scope: state.scope,
+    ...(ov ? { overrides: ov } : {}),
   };
 
   let previewRes;
@@ -308,13 +596,13 @@ function applyState({ updateHash = true } = {}) {
 
   els.liveStyle.textContent = previewRes.css;
   els.preview.classList.toggle("sc-dark", state.mode === "dark");
-  // Trigger style recalc / MutationObserver check cleanly
   els.preview.setAttribute("data-sc-theme", "preview");
 
   lastExportCss = exportRes.css;
   els.cssOutput.textContent = exportRes.css;
   els.downloadBtn.textContent = `Download ${state.name}.css`;
 
+  syncAdvancedValues(exportRes.tokens);
   renderContrast(exportRes.report);
   updateChartColors(previewRes.tokens);
   if (updateHash) writeHash();
@@ -324,7 +612,14 @@ function applyState({ updateHash = true } = {}) {
 els.preset.addEventListener("change", () => {
   const p = PRESETS[els.preset.value];
   if (!p) return;
-  state = { ...p, extra: [...p.extra], mode: state.mode };
+  state = {
+    ...p,
+    extra: [...p.extra],
+    mode: state.mode,
+    builder: state.builder,
+    scope: state.scope,
+    overrides: { light: {}, dark: {} },
+  };
   syncControls();
   applyState();
   setStatus(`Loaded preset: ${p.name}`);
@@ -336,6 +631,39 @@ document.querySelectorAll("[data-tb-mode]").forEach((btn) => {
     syncModeButtons();
     applyState();
   });
+});
+
+document.querySelectorAll("[data-tb-builder]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const next = btn.getAttribute("data-tb-builder") === "advanced" ? "advanced" : "basic";
+    state.builder = next;
+    if (next === "advanced" && state.scope === "brand" && hasNonBrandOverride(state.overrides)) {
+      state.scope = "full";
+      syncScopeButtons();
+    }
+    syncBuilderUi();
+    applyState();
+  });
+});
+
+document.querySelectorAll("[data-tb-scope]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const next = btn.getAttribute("data-tb-scope") === "brand" ? "brand" : "full";
+    state.scope = next;
+    syncScopeButtons();
+    applyState();
+    if (next === "brand") {
+      setStatus("Brand-only scope exports the 6 contrast-safe brand tokens.");
+    } else {
+      setStatus("Full scope exports all 34 theme tokens.");
+    }
+  });
+});
+
+els.resetAll.addEventListener("click", () => {
+  state.overrides = { light: {}, dark: {} };
+  applyState();
+  setStatus("Cleared all token overrides.");
 });
 
 els.name.addEventListener("input", () => {
@@ -447,6 +775,9 @@ els.importApply.addEventListener("click", () => {
       sidebar: parsed.sidebar === "light" ? "light" : "brand",
       radius: RADII.has(parsed.radius) ? parsed.radius : "0.625rem",
       mode: state.mode,
+      builder: state.builder,
+      scope: parsed.scope === "brand" ? "brand" : "full",
+      overrides: sanitizeOverrides(parsed.overrides),
     };
     syncControls();
     applyState();
@@ -458,12 +789,24 @@ els.importApply.addEventListener("click", () => {
 });
 
 // Initialize
+buildAdvancedGroups();
 syncControls();
 applyState({ updateHash: false });
-// Ensure chart picks up initial palette after DOMContentLoaded init
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", () => {
-    const res = deriveTheme({ ...state, name: "preview" });
+    const ov = compactOverrides(state.overrides);
+    const res = deriveTheme({
+      name: "preview",
+      primary: state.primary,
+      highlight: state.highlight,
+      extra: state.extra.length ? state.extra : undefined,
+      tint: state.tint,
+      ringFollows: state.ringFollows,
+      sidebar: state.sidebar,
+      radius: state.radius,
+      scope: state.scope,
+      ...(ov ? { overrides: ov } : {}),
+    });
     updateChartColors(res.tokens);
   });
 }

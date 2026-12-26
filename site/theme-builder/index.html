@@ -37,7 +37,15 @@
 
   <main class="tb-workspace">
     <aside class="tb-controls" aria-label="Theme controls">
-      <div class="sc-field-group">
+      <div class="tb-builder-switch">
+        <div class="tb-mode-group tb-mode-group-full" role="group" aria-label="Builder mode">
+          <button class="sc-button sc-button-small" type="button" data-tb-builder="basic" aria-pressed="true">Basic</button>
+          <button class="sc-button sc-button-ghost sc-button-small" type="button" data-tb-builder="advanced" aria-pressed="false">Advanced</button>
+        </div>
+        <p class="tb-hint" id="tb-builder-hint">Pick 2 brand colors. Slick derives all 34 light &amp; dark tokens with WCAG AA contrast.</p>
+      </div>
+
+      <div id="tb-basic-panel" class="sc-field-group">
         <div class="sc-field">
           <label class="sc-label" for="tb-name">Theme name</label>
           <input class="sc-input" id="tb-name" type="text" value="harbor" spellcheck="false" autocomplete="off">
@@ -104,12 +112,20 @@
             <option value="brand" selected>Brand</option>
           </select>
         </div>
+      </div>
 
-        <div class="tb-contrast-box" id="tb-contrast">
-          <h2 class="tb-section-label">Contrast check</h2>
-          <div class="tb-contrast-list" id="tb-contrast-list"></div>
-          <div class="tb-notes" id="tb-notes"></div>
+      <div id="tb-advanced-panel" hidden>
+        <div class="tb-adv-bar">
+          <span id="tb-adv-summary">Light tokens · Derived</span>
+          <button class="sc-button sc-button-ghost sc-button-small tb-reset-all" id="tb-reset-all" type="button" disabled>Reset all</button>
         </div>
+        <div id="tb-adv-groups"></div>
+      </div>
+
+      <div class="tb-contrast-box" id="tb-contrast">
+        <h2 class="tb-section-label" id="tb-contrast-label">Contrast check</h2>
+        <div class="tb-contrast-list" id="tb-contrast-list"></div>
+        <div class="tb-notes" id="tb-notes"></div>
       </div>
     </aside>
 
@@ -246,6 +262,10 @@
           <div class="sc-card-description">Load this file after <code>slick.min.css</code>.</div>
           <div class="sc-card-action">
             <div class="sc-flex sc-flex-wrap sc-flex-middle sc-gap-small">
+              <div class="tb-mode-group" role="group" aria-label="Export scope">
+                <button class="sc-button sc-button-small" type="button" data-tb-scope="full" aria-pressed="true">Full (34)</button>
+                <button class="sc-button sc-button-ghost sc-button-small" type="button" data-tb-scope="brand" aria-pressed="false">Brand only (6)</button>
+              </div>
               <button class="sc-button sc-button-small" id="tb-copy" type="button">Copy CSS</button>
               <button class="sc-button sc-button-outline sc-button-small" id="tb-download" type="button">Download</button>
               <button class="sc-button sc-button-outline sc-button-small" id="tb-import-open" type="button" data-sc-open="#tb-import-dialog">Import CSS</button>

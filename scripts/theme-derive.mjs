@@ -1,7 +1,27 @@
 // Pure ES module: zero dependencies, no Node or DOM APIs.
 
 const HEX_RE = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
+const OKLCH_RE = /^oklch\(\s*[0-9.]+\s+[0-9.]+\s+[0-9.]+(?:\s*\/\s*[0-9.]+%?)?\s*\)$/;
 const NAME_RE = /^[a-z0-9][a-z0-9-]*$/;
+
+export const BRAND_TOKENS = [
+  "--sc-primary",
+  "--sc-primary-foreground",
+  "--sc-highlight",
+  "--sc-highlight-foreground",
+  "--sc-highlight-text",
+  "--sc-ring",
+];
+
+function validateOverrideValue(val, key, mode) {
+  if (typeof val !== "string" || /[;{}\r\n]/.test(val)) {
+    throw new Error(`Invalid override value "${val}" for ${mode} ${key}.`);
+  }
+  const s = val.trim();
+  if (HEX_RE.test(s)) return normalizeHex(s, `${mode} ${key}`);
+  if (OKLCH_RE.test(s)) return s;
+  throw new Error(`Invalid override value "${val}" for ${mode} ${key}. Expected #rgb, #rrggbb, or oklch(...).`);
+}
 
 function normalizeHex(hex, label = "color") {
   if (typeof hex !== "string" || !HEX_RE.test(hex.trim())) {
@@ -342,6 +362,15 @@ export function deriveTheme(options = {}) {
     radius = options.radius.trim();
   }
 
+  const scope = options.scope === undefined ? "full" : options.scope;
+  if (scope !== "full" && scope !== "brand") {
+    throw new Error(`Invalid scope "${options.scope}". Use "full" or "brand".`);
+  }
+
+  if (options.overrides !== undefined && (options.overrides === null || typeof options.overrides !== "object" || Array.isArray(options.overrides))) {
+    throw new Error("overrides must be an object with optional light and dark maps.");
+  }
+
   const pOklch = hexToOklch(primaryHex);
   const hOklch = hexToOklch(highlightHex);
   const extraOklch = extraHexes.map(hexToOklch);
@@ -540,6 +569,33 @@ export function deriveTheme(options = {}) {
     "--sc-chart-5": oklchToHex(dCharts[4]),
   };
 
+  const derivedLightTokens = { ...lightTokens };
+  const derivedDarkTokens = { ...darkTokens };
+  const cleanOverrides = {};
+
+  if (options.overrides) {
+    for (const [mode, target] of [
+      ["light", lightTokens],
+      ["dark", darkTokens],
+    ]) {
+      const src = options.overrides[mode];
+      if (src === undefined) continue;
+      if (!src || typeof src !== "object" || Array.isArray(src)) {
+        throw new Error(`overrides.${mode} must be an object mapping token names to color values.`);
+      }
+      const modeOut = {};
+      for (const [k, v] of Object.entries(src)) {
+        if (!Object.prototype.hasOwnProperty.call(target, k)) {
+          throw new Error(`Unknown override token "${k}" in overrides.${mode}.`);
+        }
+        const normalized = validateOverrideValue(v, k, mode);
+        target[k] = normalized;
+        modeOut[k] = normalized;
+      }
+      if (Object.keys(modeOut).length > 0) cleanOverrides[mode] = modeOut;
+    }
+  }
+
   // Contrast report using the actual formatted token strings
   const pairs = [];
   const checkSpecs = [
@@ -584,7 +640,18 @@ export function deriveTheme(options = {}) {
     ringFollows,
     sidebar: sidebarMode,
     ...(radius ? { radius } : {}),
+    ...(scope === "brand" ? { scope: "brand" } : {}),
+    ...(Object.keys(cleanOverrides).length ? { overrides: cleanOverrides } : {}),
   };
+
+  const pickBrand = (map) => {
+    const out = {};
+    for (const k of BRAND_TOKENS) out[k] = map[k];
+    return out;
+  };
+
+  const emitLight = scope === "brand" ? pickBrand(lightTokens) : lightTokens;
+  const emitDark = scope === "brand" ? pickBrand(darkTokens) : darkTokens;
 
   const formatBlock = (map, extraLines = []) =>
     Object.entries(map)
@@ -602,21 +669,24 @@ export function deriveTheme(options = {}) {
       ]
     : [];
 
+  const surfaceLines =
+    scope === "brand"
+      ? []
+      : [`  background-color:var(--sc-background);`, `  color:var(--sc-foreground);`];
+
   const css = [
     `/* slick-theme ${JSON.stringify(headerObj)} */`,
     `[data-sc-theme="${name}"]{`,
     `  color-scheme:light;`,
-    formatBlock(lightTokens, radiusLines),
-    `  background-color:var(--sc-background);`,
-    `  color:var(--sc-foreground);`,
+    formatBlock(emitLight, radiusLines),
+    ...surfaceLines,
     `}`,
     `.sc-dark[data-sc-theme="${name}"],`,
     `.sc-dark [data-sc-theme="${name}"],`,
     `[data-sc-theme="${name}"] .sc-dark:not([data-sc-theme]){`,
     `  color-scheme:dark;`,
-    formatBlock(darkTokens),
-    `  background-color:var(--sc-background);`,
-    `  color:var(--sc-foreground);`,
+    formatBlock(emitDark, scope === "brand" ? radiusLines : []),
+    ...surfaceLines,
     `}`,
     "",
   ].join("\n");
@@ -624,6 +694,7 @@ export function deriveTheme(options = {}) {
   return {
     css,
     tokens: { light: lightTokens, dark: darkTokens },
+    derived: { light: derivedLightTokens, dark: derivedDarkTokens },
     report: {
       pass: pairs.every((p) => p.pass),
       pairs,

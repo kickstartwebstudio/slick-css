@@ -143,7 +143,7 @@ try {
 }
 
 if (deriveMod) {
-  const { deriveTheme, parseThemeHeader, hexToOklch, oklchToHex, contrastRatio } = deriveMod;
+  const { deriveTheme, parseThemeHeader, hexToOklch, oklchToHex, contrastRatio, BRAND_TOKENS } = deriveMod;
 
   runSyncCheck("A1. Color math (hexToOklch, contrastRatio, round-trip)", () => {
     const orange = hexToOklch("#f97316");
@@ -364,6 +364,85 @@ if (deriveMod) {
     } finally {
       rmSync(tmp, { recursive: true, force: true });
     }
+  });
+
+  runSyncCheck("A7. overrides, derived baseline & live Fail contrast", () => {
+    const res = deriveTheme({
+      name: "override-test",
+      primary: "#12274d",
+      highlight: "#f97316",
+      overrides: {
+        light: {
+          "--sc-primary": "#0f766e",
+          "--sc-highlight": "#eab308",
+          "--sc-highlight-foreground": "#ffffff",
+        },
+      },
+    });
+    assert.equal(res.tokens.light["--sc-primary"], "#0f766e");
+    assert.equal(res.tokens.light["--sc-highlight"], "#eab308");
+    assert.equal(res.tokens.light["--sc-highlight-foreground"], "#ffffff");
+    assert.ok(res.derived.light["--sc-primary"] !== "#0f766e", "derived baseline should keep original primary");
+    assert.ok(res.css.includes("--sc-primary:#0f766e;"), "CSS should emit overridden primary");
+
+    const hiPair = res.report.pairs.find(
+      (p) => p.mode === "light" && p.name === "highlight-foreground/highlight"
+    );
+    assert.ok(hiPair, "Expected highlight-foreground/highlight contrast pair");
+    assert.equal(hiPair.pass, false);
+    assert.equal(hiPair.level, "Fail");
+    assert.equal(res.report.pass, false);
+
+    const parsed = parseThemeHeader(res.css);
+    assert.deepEqual(parsed.overrides, {
+      light: {
+        "--sc-primary": "#0f766e",
+        "--sc-highlight": "#eab308",
+        "--sc-highlight-foreground": "#ffffff",
+      },
+    });
+    const round = deriveTheme(parsed);
+    assert.equal(round.css, res.css);
+
+    assert.throws(
+      () => deriveTheme({ name: "bad", primary: "#12274d", overrides: { light: { "--sc-nope": "#000000" } } }),
+      /Unknown override token/
+    );
+    assert.throws(
+      () => deriveTheme({ name: "bad", primary: "#12274d", overrides: { light: { "--sc-primary": "red; color: blue" } } }),
+      /Invalid override value/
+    );
+    assert.throws(
+      () => deriveTheme({ name: "bad", primary: "#12274d", scope: "invalid" }),
+      /Invalid scope/
+    );
+  });
+
+  runSyncCheck("A8. scope: 'brand' emits 6 brand tokens and round-trips", () => {
+    const res = deriveTheme({
+      name: "brand-only",
+      primary: "#12274d",
+      highlight: "#f97316",
+      radius: "0.5rem",
+      scope: "brand",
+    });
+    assert.equal(BRAND_TOKENS.length, 6);
+    for (const tok of BRAND_TOKENS) {
+      assert.ok(res.css.includes(`${tok}:`), `Expected ${tok} in brand-only CSS`);
+    }
+    assert.ok(res.css.includes("--sc-radius:0.5rem;"), "Expected radius in brand-only CSS");
+    assert.ok(!res.css.includes("--sc-background:"), "brand-only CSS must omit --sc-background");
+    assert.ok(!res.css.includes("--sc-sidebar:"), "brand-only CSS must omit --sc-sidebar");
+    assert.ok(!res.css.includes("--sc-chart-1:"), "brand-only CSS must omit --sc-chart-1");
+    assert.ok(!res.css.includes("background-color:var(--sc-background);"), "brand-only CSS must omit surface background-color");
+    assert.ok(res.css.includes('"scope":"brand"'), "header must include scope:brand");
+
+    const parsed = parseThemeHeader(res.css);
+    assert.equal(parsed.scope, "brand");
+    assert.equal(deriveTheme(parsed).css, res.css);
+
+    const full = deriveTheme({ name: "full-check", primary: "#12274d", highlight: "#f97316" });
+    assert.ok(!full.css.includes('"scope"'), "full scope must omit scope key from header");
   });
 }
 
