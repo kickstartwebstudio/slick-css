@@ -4,6 +4,16 @@ All notable changes to Slick CSS are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Before `1.0.0`, minor releases may introduce breaking changes; patch releases never do.
 
+## [0.6.1] - 2026-12-26
+
+### Fixed
+- **Core `[hidden]` attribute (`src/base.css`):** added `[hidden]:not([hidden="until-found"]) { display: none !important; }` so native `hidden` reliably hides components and flex/grid utilities (`.sc-field-group`, `.sc-badge`, `.sc-flex`, `.sc-grid`, `.sc-button`, `.sc-card`, etc.) and removed redundant per-component `[hidden]` rules (`-11 B` gzipped).
+
+### Added
+- **Theme Builder v2 (`site/theme-builder/` & `scripts/theme-derive.mjs`):**
+  - Added **Basic / Advanced** mode toggle: Advanced mode lets users fine-tune all 34 `--sc-*` color tokens across 5 collapsible groups with per-token reset, `Reset all`, live WCAG AA contrast warnings (`Fail` badges), and lossless `Import CSS` / Share URL round-tripping.
+  - Added **`Full (34) | Brand only (6)`** export scope toggle (`scope: "brand"` in `deriveTheme`) to emit a minimal 6-token light+dark brand override while leaving neutral surfaces untouched.
+
 ## [0.6.0] - 2026-12-25
 
 ### Added
